@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { track } from '@/lib/analytics';
 import { field, getDictionary, isLocale, LOCALE_LABELS, locales, type Locale } from '@/lib/i18n';
 import type { WalkListItem } from '@/lib/walk-list';
 import ThemeCover from './ThemeCover';
@@ -110,6 +111,7 @@ function Flow({ walks, lang, onSkip, onLangChange }: FlowProps) {
                   type="button"
                   onClick={() => {
                     saveProfile({ lang: l });
+                    track('onboarding_language', { lang: l, detected: l === detected });
                     if (l === lang) setStep('who');
                     else onLangChange(l);
                   }}
@@ -139,6 +141,7 @@ function Flow({ walks, lang, onSkip, onLangChange }: FlowProps) {
                   type="button"
                   onClick={() => {
                     saveProfile({ visitor });
+                    track('onboarding_user_type', { lang, visitor });
                     setStep('work');
                   }}
                   className="flex min-h-24 w-full items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 text-left text-lg font-bold active:bg-slate-100"
@@ -161,7 +164,10 @@ function Flow({ walks, lang, onSkip, onLangChange }: FlowProps) {
               <li key={walk.id}>
                 <Link
                   href={`/${lang}/walks/${walk.slug}`}
-                  onClick={() => saveProfile({ done: true })}
+                  onClick={() => {
+                    saveProfile({ done: true });
+                    track('onboarding_work_picked', { lang, slug: walk.slug, visitor: readProfile().visitor ?? false });
+                  }}
                   className="group block overflow-hidden rounded-3xl shadow-sm active:scale-[0.98]"
                 >
                   <ThemeCover
@@ -192,7 +198,10 @@ function Flow({ walks, lang, onSkip, onLangChange }: FlowProps) {
 
       <button
         type="button"
-        onClick={onSkip}
+        onClick={() => {
+          track('onboarding_skipped', { lang, step });
+          onSkip();
+        }}
         className="mx-auto mt-6 min-h-11 px-4 text-sm font-semibold text-slate-500 underline underline-offset-4 active:text-slate-800"
       >
         {t.onboardSkip}

@@ -20,6 +20,7 @@
     "merge:batches": "tsx scripts/merge-batches.ts"
   },
   "dependencies": {
+    "@amplitude/analytics-browser": "^2.52.0",
     "@supabase/supabase-js": "^2.47.0",
     "embla-carousel-react": "^8.5.1",
     "fuse.js": "^7.0.0",
