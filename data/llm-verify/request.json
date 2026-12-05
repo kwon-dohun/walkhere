@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "33333333-3333-4333-8333-000000000105",
+    "course": "《스물다섯 스물하나》 전주 도보 코스",
+    "work": "스물다섯 스물하나",
+    "name_ko": "소리방앗간",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "전주교대 기숙사 뒤편 (기사 설명, 정확한 주소 미확인)",
+    "current_lat": 35.8083226947231,
+    "current_lng": 127.151779012346,
+    "current_coord_as_address": "전북특별자치도 전주시 완산구 서학3길 63",
+    "scene_ko": "옛 음악 작업실을 개조해 만화방으로 꾸민 촬영 세트로 보도된 곳. 현재 운영 여부는 확인하지 못했습니다.",
+    "known_source_urls": [
+      "https://jjan.kr/article/20220313580247"
+    ]
+  },
+  {
+    "id": "33333333-3333-4333-8333-000000000103",
+    "course": "《스물다섯 스물하나》 전주 도보 코스",
+    "work": "스물다섯 스물하나",
+    "name_ko": "나희도 집",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": null,
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "오목대 아래 한옥마을이 보이는 곳에 있다고 보도된 사유지. 소유주가 계단에서만 촬영해 달라고 요청한 것으로 보도되었습니다.",
+    "known_source_urls": [
+      "https://jjan.kr/article/20220313580247"
+    ]
+  },
+  {
+    "id": "33333333-3333-4333-8333-000000000204",
+    "course": "《왕과 사는 남자》 영월 당일치기 코스",
+    "work": "왕과 사는 남자",
+    "name_ko": "선돌",
+    "spot_type": "STORY",
+    "check_type": "COORD_CONFLICT",
+    "stored_address": "강원도 영월군 영월읍 방절리 산122 (한국학중앙연구원 표기, 다른 출처와 주소 불일치)",
+    "current_lat": 37.206486,
+    "current_lng": 128.434593,
+    "current_coord_as_address": "강원특별자치도 영월군 남면 북쌍리 1-2",
+    "scene_ko": "강을 굽어보는 거대한 바위 절벽 전망대. 영화와의 직접 연관은 확인하지 못했습니다.",
+    "known_source_urls": [
+      "https://dh.aks.ac.kr/Edu/wiki/index.php/%EC%84%A0%EB%8F%8C",
+      "https://info.koreacharts.com/tour/126887/contents.html"
+    ]
+  },
+  {
+    "id": "33333333-3333-4333-8333-000000000405",
+    "course": "《도깨비》 서울 도심 미니 코스",
+    "work": "도깨비",
+    "name_ko": "감고당길·윤보선길 골목",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": null,
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "도깨비 관련 골목길로 소개된 구간. 정확한 지점과 주소는 확인하지 못했습니다.",
+    "known_source_urls": []
+  },
+  {
+    "id": "33333333-3333-4333-8333-000000000502",
+    "course": "《범죄도시》 구로·대림 배경지 메모",
+    "work": "범죄도시",
+    "name_ko": "구로고가차도 (가리봉동)",
+    "spot_type": "STORY",
+    "check_type": "NO_COORD",
+    "stored_address": null,
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "제작진이 이곳 촬영을 위해 경찰에 교통 협조를 요청했으나 경찰이 협조가 어렵다고 한 것으로 보도되어 촬영 여부는 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.khan.co.kr/article/201708091703011/amp"
+    ]
+  },
+  {
+    "id": "ba40510d-3e6c-5cfc-9d74-148b2a5a0c6e",
+    "course": "《폭싹 속았수다》 촬영지 모음",
+    "work": "폭싹 속았수다",
+    "name_ko": "김녕해변",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "제주 제주시 구좌읍 김녕해변",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "애순의 가족이 등불에 의지해 해안길을 걷던 장면과, 해녀였던 애순의 엄마와 동료들이 물질을 마치고 몸을 녹이던 불턱 장면의 배경으로 소개됩니다.",
+    "known_source_urls": [
+      "https://economist.co.kr/article/view/ecn202503160005",
+      "https://www.elle.co.kr/article/1879556"
+    ]
+  },
+  {
+    "id": "2ddd03bc-9f5e-5dd1-9c9d-1cdc7294f662",
+    "course": "《폭싹 속았수다》 촬영지 모음",
+    "work": "폭싹 속았수다",
+    "name_ko": "고창 학원농장 청보리밭",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "전북 고창군 학원농장",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "애순과 관식이 처음으로 입을 맞추며 마음을 확인한 장소로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.elle.co.kr/article/1879556"
+    ]
+  },
+  {
+    "id": "0d9140e3-e9b5-5a37-882b-bb82e06fb0ca",
+    "course": "《폭싹 속았수다》 촬영지 모음",
+    "work": "폭싹 속았수다",
+    "name_ko": "광주극장",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "광주 동구 (상세 주소 확인 필요)",
+    "current_lat": 35.1499270370528,
+    "current_lng": 126.912314740831,
+    "current_coord_as_address": "전남광주통합특별시 동구 충장로46번길 10",
+    "scene_ko": "1990년대를 배경으로 한 회차에서 극 중 \"깐느극장\"으로 등장했고, 애순의 딸 금명이 매표소 아르바이트를 하던 곳으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.elle.co.kr/article/1879556"
+    ]
+  },
+  {
+    "id": "eaef7015-96f6-5ba8-a334-49cdfba8a29c",
+    "course": "《폭싹 속았수다》 촬영지 모음",
+    "work": "폭싹 속았수다",
+    "name_ko": "송악산 둘레길",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "제주 서귀포시 대정읍 송악산 둘레길",
+    "current_lat": 33.1968232389213,
+    "current_lng": 126.293075154019,
+    "current_coord_as_address": "제주특별자치도 서귀포시 대정읍 상모리 산 2-13",
+    "scene_ko": "극의 유행어를 낳은 \"학씨 아저씨\"가 자전거를 타는 장면을 촬영한 곳으로 소개됩니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/0XGgrAsdLP"
+    ]
+  },
+  {
+    "id": "98ba5b27-d2a1-51bf-991b-047b05364a39",
+    "course": "《폭싹 속았수다》 촬영지 모음",
+    "work": "폭싹 속았수다",
+    "name_ko": "오라동 청보리밭",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "제주 제주시 오라동",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "마지막 회에서 애순이 시집을 출간한 뒤 젊은 시절을 회상하는 장면을 유채꽃과 함께 촬영한 곳으로 소개됩니다. 관광용이 아니라 실제 농사를 짓는 밭입니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/0XGgrAsdLP"
+    ]
+  },
+  {
+    "id": "8ac38e36-2b11-58c1-941e-f7b6b60834e7",
+    "course": "《선재 업고 튀어》 수원 행궁동 도보 코스",
+    "work": "선재 업고 튀어",
+    "name_ko": "카페 몽테드 (임솔의 집)",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경기 수원시 팔달구 행궁동 (상세 주소 확인 필요)",
+    "current_lat": 37.2847708429672,
+    "current_lng": 127.013616585135,
+    "current_coord_as_address": "경기도 수원시 팔달구 화서문로48번길 14",
+    "scene_ko": "극 중 임솔이 열아홉 살 때 살던 집으로 나온 곳으로, 현재 카페로 운영됩니다. 맞은편 파란 대문 집은 선재의 집으로 나왔지만 실제 가정집입니다.",
+    "known_source_urls": [
+      "https://www.khan.co.kr/article/202406151202001/amp",
+      "https://www.allurekorea.com/?p=243705",
+      "https://news.tf.co.kr/read/ogmeta/2099841.htm"
+    ]
+  },
+  {
+    "id": "fc6294e1-1a6e-5050-ba4f-0655a893fb91",
+    "course": "《선재 업고 튀어》 수원 행궁동 도보 코스",
+    "work": "선재 업고 튀어",
+    "name_ko": "화홍마트",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경기 수원시 팔달구 행궁동 (상세 주소 확인 필요)",
+    "current_lat": 37.28727357269435,
+    "current_lng": 127.0164227657475,
+    "current_coord_as_address": "경기도 수원시 팔달구 정조로886번길 21",
+    "scene_ko": "선재와 솔이가 함께 유도 경기를 보던 장소로 소개되며, 행궁동 골목에서 촬영된 곳입니다.",
+    "known_source_urls": [
+      "https://www.allurekorea.com/?p=243705",
+      "https://www.khan.co.kr/article/202406151202001/amp"
+    ]
+  },
+  {
+    "id": "3083842f-1637-5e68-9c8b-e2aa02f2cf13",
+    "course": "《선재 업고 튀어》 수원 행궁동 도보 코스",
+    "work": "선재 업고 튀어",
+    "name_ko": "화홍문",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경기 수원시 팔달구 (화성 성곽길, 상세 주소 확인 필요)",
+    "current_lat": 37.28754551327953,
+    "current_lng": 127.01762609024438,
+    "current_coord_as_address": "경기 수원시 팔달구 북수동 420",
+    "scene_ko": "선재가 솔이에게 고백한 장소로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.allurekorea.com/?p=243705"
+    ]
+  },
+  {
+    "id": "60ffd85b-a275-5cbc-a259-07f318573ecc",
+    "course": "《선재 업고 튀어》 수원 행궁동 도보 코스",
+    "work": "선재 업고 튀어",
+    "name_ko": "방화수류정·용연",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경기 수원시 팔달구 수원천로392번길 44-6",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "선재가 솔이에게 자전거 타는 법을 알려주던 장소로 소개됩니다. 출처에 따라 방화수류정 또는 용연으로 표기가 다릅니다.",
+    "known_source_urls": [
+      "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-05/sw-visitsuwon-02-05-04.jsp",
+      "https://www.ajunews.com/view/20240618144141408",
+      "https://www.allurekorea.com/?p=243705"
+    ]
+  },
+  {
+    "id": "349302e4-ad70-5312-b972-3bb857682eb1",
+    "course": "《눈물의 여왕》 촬영지 모음",
+    "work": "눈물의 여왕",
+    "name_ko": "문경 용연리 (용두리 마을)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경북 문경시 문경읍 용연리",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "극 중 백현우의 고향 용두리 마을로 나온 곳으로, 1화에서 새하얗게 핀 배꽃 풍경이 화제가 됐습니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/947127",
+      "https://www.telltrip.com/domestic-travel/tvn-%EC%97%AD%EB%8C%80-%EC%8B%9C%EC%B2%AD%EB%A5%A0%EC%9D%84-%EA%B8%B0%EB%A1%9D%ED%95%9C-%EB%93%9C%EB%9D%BC%EB%A7%88-%EB%88%88%EB%AC%BC%EC%9D%98-%EC%97%AC%EC%99%95-%EC%B4%AC/"
+    ]
+  },
+  {
+    "id": "d62e025f-0d15-5eb7-b76e-d56757fb6808",
+    "course": "《눈물의 여왕》 촬영지 모음",
+    "work": "눈물의 여왕",
+    "name_ko": "문경에코월드 (용두리슈퍼 포토존)",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경북 문경시 (문경에코월드, 상세 주소 확인 필요)",
+    "current_lat": 36.654193103031744,
+    "current_lng": 128.05982669509535,
+    "current_coord_as_address": "경상북도 문경시 가은읍 왕능길 114",
+    "scene_ko": "문경 관광 운영기관이 용두리슈퍼를 문경에코월드 포토존으로 소개하며, 극 중 백현우와 홍해인의 데이트 장소로 에코월드 놀이공원이 소개됩니다. 옛 촬영 세트가 얼마나 남아 있는지는 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://koreaexperience.com/ko/blog/queen-of-tears-filming-locations-2026",
+      "https://www.wikitree.co.kr/articles/947127"
+    ]
+  },
+  {
+    "id": "bb7f6d7c-03db-5235-b7e0-e991a5291ee1",
+    "course": "《눈물의 여왕》 촬영지 모음",
+    "work": "눈물의 여왕",
+    "name_ko": "구랑리역 철로자전거",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경북 문경시 (구랑리역, 상세 주소 확인 필요)",
+    "current_lat": 36.6610727451174,
+    "current_lng": 128.099212010657,
+    "current_coord_as_address": "경북 문경시 마성면 하내리 262-1",
+    "scene_ko": "백현우와 홍해인의 데이트 장소로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/947127"
+    ]
+  },
+  {
+    "id": "fce705a0-fa28-5842-b44e-793f8675f530",
+    "course": "《21세기 대군부인》 촬영지 모음",
+    "work": "21세기 대군부인",
+    "name_ko": "경주 오릉",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경북 경주시 (오릉, 상세 주소 확인 필요)",
+    "current_lat": 35.8231949525119,
+    "current_lng": 129.208290562502,
+    "current_coord_as_address": "경상북도 경주시 포석로 907",
+    "scene_ko": "이안대군과 성희주의 이른바 \"담벼락 키스\" 장면의 배경으로 보도됐습니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1134056"
+    ]
+  },
+  {
+    "id": "78084f0c-1af6-5826-92cc-795bb39bd239",
+    "course": "《21세기 대군부인》 촬영지 모음",
+    "work": "21세기 대군부인",
+    "name_ko": "아원고택 (완주 소양 오성한옥마을)",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "전북 완주군 소양면 오성한옥마을",
+    "current_lat": 35.9035176790886,
+    "current_lng": 127.244621143181,
+    "current_coord_as_address": "전북특별자치도 완주군 소양면 송광수만로 516-7",
+    "scene_ko": "250년 된 전통 한옥과 현대적인 노출 콘크리트 미술관이 공존하는 공간으로, 드라마 속 과거와 현재가 교차하는 분위기를 만든 주요 촬영지로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.segye.com/newsView/20260518508107",
+      "https://www.kukinews.com/article/view/kuk202605180085"
+    ]
+  },
+  {
+    "id": "2c9ff349-8eea-57a3-8b0a-dac510b8aa7d",
+    "course": "《21세기 대군부인》 촬영지 모음",
+    "work": "21세기 대군부인",
+    "name_ko": "덕성여대 종로캠퍼스 양관",
+    "spot_type": "FILMING",
+    "check_type": "COORD_CONFLICT",
+    "stored_address": "서울 종로구 (덕성여대 종로캠퍼스, 상세 주소 확인 필요)",
+    "current_lat": 37.59671028867,
+    "current_lng": 126.999697660348,
+    "current_coord_as_address": "서울특별시 성북구 선잠로2길 52",
+    "scene_ko": "예전 MBC 드라마 <궁>과 tvN <도깨비>에도 나온 건물로, <21세기 대군부인> 촬영지로도 알려졌습니다. 현재는 캠퍼스 안에 있어 외관 위주로 관람할 수 있습니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/Uk8bMnTslL"
+    ]
+  },
+  {
+    "id": "5939d10b-d4b3-512d-9388-458a2536c06a",
+    "course": "《21세기 대군부인》 촬영지 모음",
+    "work": "21세기 대군부인",
+    "name_ko": "경북도청 회랑",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경북 안동시 풍천면 (경북도청)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "경북도가 촬영 지원을 한 결과 새로운 촬영지로 주목받는 곳으로, 도청 회랑이 작품에 담겼다고 소개됩니다. 구체적인 장면은 출처에서 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/BgPE3vMVWq"
+    ]
+  },
+  {
+    "id": "71d3f327-1afe-5560-9688-cb6d5e0b7061",
+    "course": "《파묘》 촬영지 모음",
+    "work": "파묘",
+    "name_ko": "국립아시아문화전당 (ACC)",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "광주 동구 (국립아시아문화전당, 상세 주소 확인 필요)",
+    "current_lat": 35.147333715652636,
+    "current_lng": 126.92135353457694,
+    "current_coord_as_address": "전남광주통합특별시 동구 문화전당로 38",
+    "scene_ko": "ACC 문화정보원 도서관을 잇는 2층 복도가 영화 도입부의 미국 병원 장면 세트로 쓰였습니다. 김고은과 이도현이 위독한 아기를 만나러 병원을 찾는 장면입니다.",
+    "known_source_urls": [
+      "https://www.fnnews.com/news/202403271604513651"
+    ]
+  },
+  {
+    "id": "82e38ce5-d331-5ca4-9ac0-251a0403c937",
+    "course": "《파묘》 촬영지 모음",
+    "work": "파묘",
+    "name_ko": "더 플라자 호텔",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "서울 중구 (더 플라자 호텔, 상세 주소 확인 필요)",
+    "current_lat": 37.56469234685201,
+    "current_lng": 126.97811069981492,
+    "current_coord_as_address": "서울특별시 중구 소공로 119",
+    "scene_ko": "영화에 등장한 장소로 소개됩니다. 구체적인 장면은 출처에서 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.harpersbazaar.co.kr/article/1861558"
+    ]
+  },
+  {
+    "id": "267c5cdc-1782-5c4e-af20-8a8dc625ece4",
+    "course": "《파묘》 촬영지 모음",
+    "work": "파묘",
+    "name_ko": "담양 경상리 느티나무",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "전남 담양군 가사문학면 경상리",
+    "current_lat": 35.15869743610564,
+    "current_lng": 127.0443851412743,
+    "current_coord_as_address": "전남광주통합특별시 담양군 가사문학면 경상리 400",
+    "scene_ko": "영화 속 당산나무로 알려진 나무입니다. \"알려져 있다\"는 수준의 정보라 현장 확인이 필요합니다.",
+    "known_source_urls": [
+      "https://www.harpersbazaar.co.kr/article/1861948"
+    ]
+  },
+  {
+    "id": "3e137130-04c9-55eb-804b-60c5e1d8d824",
+    "course": "《파묘》 촬영지 모음",
+    "work": "파묘",
+    "name_ko": "기장 명례리 일대 국도",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "부산 기장군 장안읍 명례리 일대",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "영화에 이 일대의 국도가 등장합니다. 구체적인 장면은 출처에서 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.harpersbazaar.co.kr/article/1861948"
+    ]
+  },
+  {
+    "id": "209c6ce9-eb01-5000-9271-3f96365aa675",
+    "course": "《파묘》 촬영지 모음",
+    "work": "파묘",
+    "name_ko": "기장 도예관광 힐링촌 부지 (문중산 오픈세트)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "부산 기장군 (도예관광 힐링촌 부지, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "이야기의 뿌리가 되는 문중산 묫자리를 이 부지에 약 700평 규모의 오픈세트로 만들어 촬영했습니다. 세트가 현재 남아 있는지는 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.harpersbazaar.co.kr/article/1861948"
+    ]
+  },
+  {
+    "id": "04e61ac2-ebf4-56ba-bda1-85b7e3cf8ebc",
+    "course": "《정년이》 촬영지 모음",
+    "work": "정년이",
+    "name_ko": "논산 션샤인랜드",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "충남 논산시 연무읍",
+    "current_lat": 36.1024783778997,
+    "current_lng": 127.107521737488,
+    "current_coord_as_address": "충청남도 논산시 연무읍 봉황로 102",
+    "scene_ko": "1950년대를 재현한 세트장과 체험관이 있는 복합 문화공간으로, <정년이>가 이곳에서 촬영된 것으로 보도됐습니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1022362"
+    ]
+  },
+  {
+    "id": "25a23196-1879-59a2-9bc0-1a233665e563",
+    "course": "《정년이》 촬영지 모음",
+    "work": "정년이",
+    "name_ko": "합천영상테마파크",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경남 합천군 (합천영상테마파크, 상세 주소 확인 필요)",
+    "current_lat": 35.54875124468043,
+    "current_lng": 128.0718460684288,
+    "current_coord_as_address": "경상남도 합천군 용주면 합천호수로 757",
+    "scene_ko": "조선총독부, 경성역 등 실제 역사적 건축물을 모티브로 한 세트가 조성된 오픈세트장입니다. <정년이>가 이곳에서 촬영을 진행했습니다.",
+    "known_source_urls": [
+      "https://news.tf.co.kr/read/ogmeta/2294663.htm"
+    ]
+  },
+  {
+    "id": "5f0a7393-08da-5661-a9ec-27a8052bfa48",
+    "course": "《정년이》 촬영지 모음",
+    "work": "정년이",
+    "name_ko": "순천드라마촬영장",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "전남 순천시 (순천드라마촬영장, 상세 주소 확인 필요)",
+    "current_lat": 34.957084203504884,
+    "current_lng": 127.5380337865647,
+    "current_coord_as_address": "전남광주통합특별시 순천시 비례골길 24",
+    "scene_ko": "낡은 간판과 슬레이트 지붕, 비탈을 따라 붙은 골목이 남아 있는 촬영장입니다. <정년이>를 포함해 여러 시대의 작품이 이곳을 활용했습니다. 실제 촬영일에는 일부 동선이 제한될 수 있습니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/6NZtEwrN7F"
+    ]
+  },
+  {
+    "id": "aee922cb-0fd9-5e19-afda-03117957157f",
+    "course": "《미지의 서울》 서울 촬영지 모음",
+    "work": "미지의 서울",
+    "name_ko": "익선동한옥거리",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "서울 종로구 익선동",
+    "current_lat": 37.5734371942191,
+    "current_lng": 126.989775723896,
+    "current_coord_as_address": "서울 종로구 익선동 166-95",
+    "scene_ko": "두 주인공의 첫 데이트 장소 중 하나로 소개됩니다.",
+    "known_source_urls": [
+      "https://mediahub.seoul.go.kr/archives/2015018"
+    ]
+  },
+  {
+    "id": "43ed3a8f-02ff-5d82-a6a8-c5f7bad02c90",
+    "course": "《미지의 서울》 서울 촬영지 모음",
+    "work": "미지의 서울",
+    "name_ko": "동작대교 북단",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "서울 용산구 이촌동",
+    "current_lat": 37.5155526477108,
+    "current_lng": 126.983241165234,
+    "current_coord_as_address": "서울 용산구 용산동6가 452-1",
+    "scene_ko": "미지와 미래가 서로의 삶을 바꾸기로 결정하는 핵심 장면의 장소로 소개됩니다.",
+    "known_source_urls": [
+      "https://mediahub.seoul.go.kr/archives/2015018"
+    ]
+  },
+  {
+    "id": "58e8d2e7-08b0-54a6-9173-87e948312273",
+    "course": "《오징어 게임》 시즌 2 서울 촬영지 모음",
+    "work": "오징어 게임 시즌 2",
+    "name_ko": "서강대교",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "서울 영등포구 여의도동",
+    "current_lat": 37.53731097617321,
+    "current_lng": 126.92520714233952,
+    "current_coord_as_address": "서울 영등포구 여의도동 83-1",
+    "scene_ko": "기훈이 정체불명의 리무진에 태워져 사라지는 장면의 배경으로 소개됩니다.",
+    "known_source_urls": [
+      "https://mediahub.seoul.go.kr/archives/2015298"
+    ]
+  },
+  {
+    "id": "2511853e-d3c2-552c-8763-76e8185d32dc",
+    "course": "《오징어 게임》 시즌 2 서울 촬영지 모음",
+    "work": "오징어 게임 시즌 2",
+    "name_ko": "필운대로 (누하동)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "서울 종로구 누하동 필운대로",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "시즌 2 초반 황준호가 처음 등장해 안전모를 쓰지 않은 커플에게 범칙금을 부과하는 장면의 배경으로 소개됩니다.",
+    "known_source_urls": [
+      "https://mediahub.seoul.go.kr/archives/2015298"
+    ]
+  },
+  {
+    "id": "201c46c3-dc6b-5efd-80b7-255f57d465a3",
+    "course": "《중증외상센터》 촬영지 모음",
+    "work": "중증외상센터",
+    "name_ko": "이대서울병원",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "서울 (이대서울병원, 상세 주소 확인 필요)",
+    "current_lat": 37.55726114898413,
+    "current_lng": 126.83626592745642,
+    "current_coord_as_address": "서울특별시 강서구 공항대로 260",
+    "scene_ko": "드라마의 주 무대로 소개되는 병원으로, 외관이 아름답기로 알려져 <슬기로운 의사생활> 등 다른 의학 드라마도 촬영했습니다. 병원 내부와 수술실은 세트였습니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1021738",
+      "https://biz.newdaily.co.kr/site/data/html/2025/02/24/2025022400295.amp.html"
+    ]
+  },
+  {
+    "id": "42f041bf-13ab-5897-88db-9dc680c24696",
+    "course": "《중증외상센터》 촬영지 모음",
+    "work": "중증외상센터",
+    "name_ko": "베스티안 오송병원 (청주)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "충북 청주시 (베스티안 오송병원, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "중증외상센터 헬기장을 배경으로 한 스틸컷과, 병원 강당에서 코드블루 안내방송이 울리는 장면이 이곳에서 촬영된 것으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.medicaltimes.com/Mobile/News/NewsView.html?ID=1162271"
+    ]
+  },
+  {
+    "id": "ec3cb12b-c47f-5f0e-9e2b-157ad829be1b",
+    "course": "《중증외상센터》 촬영지 모음",
+    "work": "중증외상센터",
+    "name_ko": "서울부민병원",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "서울 강서구 (서울부민병원, 상세 주소 확인 필요)",
+    "current_lat": 37.55683001957465,
+    "current_lng": 126.85088572951518,
+    "current_coord_as_address": "서울특별시 강서구 공항대로 389",
+    "scene_ko": "촬영 장소로 소개되는 병원입니다. 구체적인 장면은 출처에서 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1021738",
+      "https://www.medicaltimes.com/Mobile/News/NewsView.html?ID=1162271",
+      "https://kormedi.com/2700940/"
+    ]
+  },
+  {
+    "id": "8a91ad81-5f5d-5376-8441-d1267f3c6028",
+    "course": "《중증외상센터》 촬영지 모음",
+    "work": "중증외상센터",
+    "name_ko": "인천 아인병원",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "인천 (아인병원, 상세 주소 확인 필요)",
+    "current_lat": 37.45798272070405,
+    "current_lng": 126.68117013970111,
+    "current_coord_as_address": "인천광역시 미추홀구 경인로 372",
+    "scene_ko": "촬영 장소로 소개되는 병원입니다. 구체적인 장면은 출처에서 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1021738"
+    ]
+  },
+  {
+    "id": "7e9dda8f-1375-5487-8b59-db64a3729e6a",
+    "course": "《엄마친구아들》 촬영지 모음",
+    "work": "엄마친구아들",
+    "name_ko": "청운공원",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "서울 종로구 (청운공원, 상세 주소 확인 필요)",
+    "current_lat": 37.5910022168413,
+    "current_lng": 126.96635794202,
+    "current_coord_as_address": "서울 종로구 청운동 7-3",
+    "scene_ko": "촬영지 목록에 이름이 오른 곳입니다. 구체적인 장면은 출처에서 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://creatrip.com/blog/14559"
+    ]
+  },
+  {
+    "id": "a2af4cc1-3d31-563f-86ce-845dd762e91e",
+    "course": "《엄마친구아들》 촬영지 모음",
+    "work": "엄마친구아들",
+    "name_ko": "남산타워 (N서울타워)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "서울 용산구 (남산, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "촬영지 목록에 이름이 오른 곳입니다. 구체적인 장면은 출처에서 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://creatrip.com/blog/14559"
+    ]
+  },
+  {
+    "id": "247da12b-adc9-58a2-8912-ee1a87a3113c",
+    "course": "《엄마친구아들》 촬영지 모음",
+    "work": "엄마친구아들",
+    "name_ko": "송지호해수욕장",
+    "spot_type": "FILMING",
+    "check_type": "COORD_CONFLICT",
+    "stored_address": null,
+    "current_lat": 38.330684523846,
+    "current_lng": 128.52791763044,
+    "current_coord_as_address": null,
+    "scene_ko": "촬영지 목록에 이름이 오른 곳입니다. 구체적인 장면과 정확한 위치는 출처에서 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://creatrip.com/blog/14559"
+    ]
+  },
+  {
+    "id": "670e711d-ceaf-5f13-9ba7-e294bcaaaf62",
+    "course": "《엄마친구아들》 촬영지 모음",
+    "work": "엄마친구아들",
+    "name_ko": "태백 구와우마을",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "강원 태백시 (구와우마을, 상세 주소 확인 필요)",
+    "current_lat": 37.20692116624646,
+    "current_lng": 128.98970026288575,
+    "current_coord_as_address": "강원특별자치도 태백시 황지동 283",
+    "scene_ko": "촬영지 목록에 이름이 오른 곳입니다. 구체적인 장면은 출처에서 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://creatrip.com/blog/14559"
+    ]
+  },
+  {
+    "id": "63b5d850-3d84-538a-a4b8-7e56043436f7",
+    "course": "《동백꽃 필 무렵》 구룡포 일본인 가옥거리 산책",
+    "work": "동백꽃 필 무렵",
+    "name_ko": "까멜리아 (구룡포 문화마실)",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경북 포항시 남구 구룡포읍 (구룡포 일본인 가옥거리 내, 상세 주소 확인 필요)",
+    "current_lat": 35.9914568496681,
+    "current_lng": 129.55981044937,
+    "current_coord_as_address": "경상북도 포항시 남구 구룡포읍 구룡포길 135-1",
+    "scene_ko": "주인공 동백이 운영하는 술집 \"까멜리아\"의 외관으로 쓰인 곳입니다. 실제로는 일본인 가옥거리에 있는 커뮤니티 공간 \"문화마실\"입니다.",
+    "known_source_urls": [
+      "https://m.seoul.co.kr/news/2019/12/13/20191213033001",
+      "https://www.elle.co.kr/article/83698"
+    ]
+  },
+  {
+    "id": "ae1b79c9-d6ee-5273-8ace-b8b5f920384d",
+    "course": "《동백꽃 필 무렵》 구룡포 일본인 가옥거리 산책",
+    "work": "동백꽃 필 무렵",
+    "name_ko": "백두할매게장집 (호호면옥)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경북 포항시 남구 구룡포읍 (구룡포 일본인 가옥거리 내, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "용식의 엄마가 운영하던 \"백두할매게장집\"으로 나온 가게 외관입니다. 실제 상호는 호호면옥으로 소개됩니다.",
+    "known_source_urls": [
+      "https://m.seoul.co.kr/news/2019/12/13/20191213033001"
+    ]
+  },
+  {
+    "id": "f724cfc3-c032-5bb5-aa49-42abf4ba4c00",
+    "course": "《갯마을 차차차》 촬영지 모음",
+    "work": "갯마을 차차차",
+    "name_ko": "청하시장 (공진시장)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경북 포항시 북구 청하면 청하시장",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "극 중 마을 공진동의 중심 배경입니다. 공진반점, 청호철물점, 보라수퍼, 청호우유, 오윤카페가 시장 안에 모여 있는 것으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.fnnews.com/news/202112091045005086",
+      "https://www.kbmaeil.com/911811",
+      "https://www.esquirekorea.co.kr/article/58660"
+    ]
+  },
+  {
+    "id": "3a396e5c-555b-56a4-a6c0-8f2fe3f99699",
+    "course": "《갯마을 차차차》 촬영지 모음",
+    "work": "갯마을 차차차",
+    "name_ko": "사방기념공원",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경북 포항시 북구 (사방기념공원, 상세 주소 확인 필요)",
+    "current_lat": 36.16482201943029,
+    "current_lng": 129.3958587723502,
+    "current_coord_as_address": "경상북도 포항시 북구 흥해읍 해안로 1801",
+    "scene_ko": "두 주인공이 처음 만나는 장면의 배경으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.fnnews.com/news/202112091045005086"
+    ]
+  },
+  {
+    "id": "4ab2b0b1-d3c6-5dee-b964-a12bd67c793e",
+    "course": "《갯마을 차차차》 촬영지 모음",
+    "work": "갯마을 차차차",
+    "name_ko": "월포해수욕장",
+    "spot_type": "FILMING",
+    "check_type": "COORD_CONFLICT",
+    "stored_address": "경북 포항시 북구 (월포해수욕장, 상세 주소 확인 필요)",
+    "current_lat": 36.2016482179639,
+    "current_lng": 129.371254482265,
+    "current_coord_as_address": null,
+    "scene_ko": "남자 주인공 두식이 서핑을 하던 장소로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.fnnews.com/news/202112091045005086",
+      "https://www.kbmaeil.com/911811"
+    ]
+  },
+  {
+    "id": "63b064af-0e7c-54ae-a780-f46b72d21c45",
+    "course": "《갯마을 차차차》 촬영지 모음",
+    "work": "갯마을 차차차",
+    "name_ko": "청진항 (윤치과 촬영지)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경북 포항시 북구 (청진항·청진3리 어민복지회관 일대, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "여주인공 혜진의 치과가 있는 곳으로 소개됩니다. 한 매체는 청진3리 어민복지회관을 검색해 찾아가라고 안내합니다.",
+    "known_source_urls": [
+      "https://www.fnnews.com/news/202112091045005086",
+      "https://www.esquirekorea.co.kr/article/58660"
+    ]
+  },
+  {
+    "id": "cf9c1e65-8861-53da-b4e3-e83f2f5979ed",
+    "course": "《갯마을 차차차》 촬영지 모음",
+    "work": "갯마을 차차차",
+    "name_ko": "곤륜산",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경북 포항시 북구 흥해읍 곤륜산",
+    "current_lat": 36.13469617188841,
+    "current_lng": 129.3915845347639,
+    "current_coord_as_address": "경북 포항시 북구 흥해읍 칠포리 산 85-3",
+    "scene_ko": "동해 바다가 한눈에 들어오는 산으로, 관광객들의 필수 코스로 소개됩니다. 구체적인 장면은 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.fnnews.com/news/202112091045005086"
+    ]
+  },
+  {
+    "id": "b87b81ff-d8bf-5fd1-aecd-cd5884659bd9",
+    "course": "《갯마을 차차차》 촬영지 모음",
+    "work": "갯마을 차차차",
+    "name_ko": "석병리 빨간등대",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경북 포항시 남구 구룡포읍 석병리",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "주인공들의 집 근처로 알려진 곳입니다. 구체적인 장면은 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.fnnews.com/news/202112091045005086"
+    ]
+  },
+  {
+    "id": "e7f11fbc-a0be-52ad-a88c-40490ff50e09",
+    "course": "《우리들의 블루스》 촬영지 모음",
+    "work": "우리들의 블루스",
+    "name_ko": "고성오일시장",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "제주 서귀포시 성산읍 (고성오일시장, 상세 주소 확인 필요)",
+    "current_lat": 33.45199979768546,
+    "current_lng": 126.91329816476421,
+    "current_coord_as_address": "제주특별자치도 서귀포시 성산읍 고성오조로 93",
+    "scene_ko": "제주 서귀포 성산의 시장으로, 극 중 시장 장면이 촬영된 곳으로 소개됩니다. 구체적인 장면은 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/20220519050123088"
+    ]
+  },
+  {
+    "id": "fceb0075-b128-526d-8d76-c098d3e2e6da",
+    "course": "《우리들의 블루스》 촬영지 모음",
+    "work": "우리들의 블루스",
+    "name_ko": "가파도",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "제주 서귀포시 대정읍 가파리",
+    "current_lat": 33.170012123095724,
+    "current_lng": 126.27141034691293,
+    "current_coord_as_address": "제주특별자치도 서귀포시 대정읍 가파리 276",
+    "scene_ko": "11~12화에서 영옥과 정준이 단둘이 여행을 떠나 행복한 시간을 보내는 장소로 소개됩니다. 모슬포항에서 배를 타고 들어가며, 오르막이 없어 1~2시간이면 섬을 걸어서 둘러볼 수 있다고 합니다.",
+    "known_source_urls": [
+      "https://www.ktriptips.com/kor/tourspot/126446",
+      "https://v.daum.net/v/20220519050123088"
+    ]
+  },
+  {
+    "id": "57b83668-cbd5-5bfc-bde0-8ae7ed6ba001",
+    "course": "《우리들의 블루스》 촬영지 모음",
+    "work": "우리들의 블루스",
+    "name_ko": "목포 근대역사관 2관 거리",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "전남 목포시 (근대역사관 2관 일대, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "극 중 제주도민이 떠나는 목포 여행 장면의 촬영지 중 하나로 소개됩니다. 구체적인 장면은 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/20220519050123088"
+    ]
+  },
+  {
+    "id": "20733a93-86cb-599e-b94d-055636ff97d6",
+    "course": "《우리들의 블루스》 촬영지 모음",
+    "work": "우리들의 블루스",
+    "name_ko": "목포해상케이블카",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "전남 목포시 (목포해상케이블카, 상세 주소 확인 필요)",
+    "current_lat": 34.79939591645109,
+    "current_lng": 126.37002142434952,
+    "current_coord_as_address": "전남광주통합특별시 목포시 해양대학로 240",
+    "scene_ko": "극 중 은희와 한수의 목포 여행 장면과 관련된 촬영지로 소개됩니다. 구체적인 장면은 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/20220519050123088"
+    ]
+  },
+  {
+    "id": "82584195-15f1-506e-ada2-cbff2f4570c3",
+    "course": "《우리들의 블루스》 촬영지 모음",
+    "work": "우리들의 블루스",
+    "name_ko": "목포 건해산물상가 거리",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "전남 목포시 (건해산물상가 거리, 상세 주소 확인 필요)",
+    "current_lat": 34.78629294996511,
+    "current_lng": 126.38744933548867,
+    "current_coord_as_address": "전남광주통합특별시 목포시 행복동1가 12",
+    "scene_ko": "극 중 은희와 한수의 목포 여행을 재구성한 촬영지 중 하나로 소개됩니다. 구체적인 장면은 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/20220519050123088"
+    ]
+  },
+  {
+    "id": "d5513021-57ae-56b9-9578-97ab546525b0",
+    "course": "《더 글로리》 촬영지 모음",
+    "work": "더 글로리",
+    "name_ko": "청주 중앙공원 압각수",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "충북 청주시 상당구 중앙공원",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "문동은과 주여정이 계절을 바꿔 가며 바둑을 두던 장소입니다. 공원 안 충북기념물 제5호 은행나무 \"압각수\" 앞이며 수령이 약 900년으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.harpersbazaar.co.kr/article/75853",
+      "https://www.segye.com/view/20230410525112",
+      "https://www.koreaherald.com/view.php?ud=20240418050796",
+      "https://kikidormitory.tistory.com/3"
+    ]
+  },
+  {
+    "id": "8836e608-5ac3-566a-b354-855c41f87fa2",
+    "course": "《더 글로리》 촬영지 모음",
+    "work": "더 글로리",
+    "name_ko": "청주 용화사",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "충북 청주시 (무심천변, 용화사, 상세 주소 확인 필요)",
+    "current_lat": 36.64151057726373,
+    "current_lng": 127.48187869302582,
+    "current_coord_as_address": "충청북도 청주시 서원구 무심서로 565",
+    "scene_ko": "문동은이 학창 시절 가해자였던 최혜정을 만나는 장면의 배경으로 소개됩니다. 한 보도는 이곳을 가해자를 단죄하는 장소로 설명합니다.",
+    "known_source_urls": [
+      "https://kikidormitory.tistory.com/3",
+      "https://www.segye.com/view/20230410525112"
+    ]
+  },
+  {
+    "id": "30f5392e-6df3-5ee9-bad6-8aef819d86a9",
+    "course": "《더 글로리》 촬영지 모음",
+    "work": "더 글로리",
+    "name_ko": "인천 청라호수공원 바둑 광장",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "인천 서구 청라호수공원",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "문동은과 하도영이 만나는 \"바둑 공원\"으로, 극 중 인물들의 만남의 장소로 여러 번 등장하는 바둑판 광장입니다. 인천시가 청라호수공원에 약 258㎡ 크기로 만든 세트이며, 2023년 3월 보도 당시에는 출입이 불가능했고 4월 중 시민 공개 예정이라고 전해졌습니다. 현재 개방 여부는 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.harpersbazaar.co.kr/article/75853",
+      "https://kikidormitory.tistory.com/3"
+    ]
+  },
+  {
+    "id": "9a29f8f0-c239-5d7a-acd3-bd4a74ec4531",
+    "course": "《더 글로리》 촬영지 모음",
+    "work": "더 글로리",
+    "name_ko": "강화도 카페 멍때림",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "인천 강화군 (카페 멍때림, 상세 주소 확인 필요)",
+    "current_lat": 37.60707790206626,
+    "current_lng": 126.41032456770388,
+    "current_coord_as_address": "인천광역시 강화군 화도면 해안남로 1970-34",
+    "scene_ko": "박연진, 이사라, 최혜정이 모이는 아지트이자 사라의 작업실로 나온 곳입니다. 실제로는 강화도의 카페로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.harpersbazaar.co.kr/article/75853"
+    ]
+  },
+  {
+    "id": "199c9757-863b-590d-95e7-3fed51eea54b",
+    "course": "《더 글로리》 촬영지 모음",
+    "work": "더 글로리",
+    "name_ko": "주문진 소돌 방파제",
+    "spot_type": "FILMING",
+    "check_type": "COORD_CONFLICT",
+    "stored_address": "강원 강릉시 주문진읍 (소돌 방파제, 상세 주소 확인 필요)",
+    "current_lat": 37.903832876132,
+    "current_lng": 128.831834385033,
+    "current_coord_as_address": null,
+    "scene_ko": "시즌2에서 문동은과 주여정이 복수를 모두 끝낸 뒤 떠난 여행지로 소개됩니다. 눈 내리는 밤 빨간 등대를 배경으로 캔맥주를 마시는 장면이 이곳에서 촬영된 것으로 전해집니다.",
+    "known_source_urls": [
+      "https://www.harpersbazaar.co.kr/article/75853"
+    ]
+  },
+  {
+    "id": "0b8b98b8-6b9d-5630-bb4c-dbe3646d5fac",
+    "course": "《이상한 변호사 우영우》 촬영지 모음",
+    "work": "이상한 변호사 우영우",
+    "name_ko": "센터필드 WEST동 입구 (법무법인 한바다)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "서울 강남구 (역삼역 인근 센터필드, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "법무법인 \"한바다\"의 배경입니다. 우영우가 회전문을 통과하지 못해 쩔쩔매는 장면과 이준호와 함께 왈츠를 추듯 문을 지나는 장면이 WEST동 입구에서 촬영되었다고 합니다.",
+    "known_source_urls": [
+      "https://www.gangnam.go.kr/gangnamlife/2026/html/vol370/sub01_05.html"
+    ]
+  },
+  {
+    "id": "fa3de653-e607-56e7-91fe-1f5dba4bdeb3",
+    "course": "《이상한 변호사 우영우》 촬영지 모음",
+    "work": "이상한 변호사 우영우",
+    "name_ko": "소소주점 (일산)",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경기 고양시 일산 (소소주점, 상세 주소 확인 필요)",
+    "current_lat": 37.67560281777302,
+    "current_lng": 126.7519554478468,
+    "current_coord_as_address": "경기도 고양시 일산서구 강성로232번길 8-10",
+    "scene_ko": "우영우가 매번 김초밥을 주문하는 곳이자 동그라미가 아르바이트하는 매장으로 나온 곳입니다. 실제로는 일산의 레트로 감성 술집으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.allurekorea.com/2022/07/31/%EC%9A%B0%EC%98%81%EC%9A%B0_%ED%8F%AC%ED%86%A0-%EC%8A%A4%ED%8F%BF"
+    ]
+  },
+  {
+    "id": "317c209d-d6a5-582a-84e1-5c0f3dd864f0",
+    "course": "《이상한 변호사 우영우》 촬영지 모음",
+    "work": "이상한 변호사 우영우",
+    "name_ko": "창원 소덕동 팽나무 (북부리 팽나무)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경남 창원시 (소덕동 팽나무, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "극 중 \"북부리 팽나무\"로 나온 보호수로 소개됩니다. 방영 후 방문객이 몰려 잎이 마르고 뿌리가 손상됐다는 민원이 제기됐으나 사실이 아닌 것으로 파악됐다는 보도가 있습니다.",
+    "known_source_urls": [
+      "https://www.segye.com/newsView/20220805515220"
+    ]
+  },
+  {
+    "id": "6c31a713-2c49-53f6-9c58-d31eaaa4fe0e",
+    "course": "《나의 아저씨》 촬영지 모음",
+    "work": "나의 아저씨",
+    "name_ko": "용산 백빈건널목",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "서울 용산구 (백빈건널목, 상세 주소 확인 필요)",
+    "current_lat": 37.5251123759404,
+    "current_lng": 126.960790003053,
+    "current_coord_as_address": "서울 용산구 한강로3가 40-1007",
+    "scene_ko": "드라마의 배경 중 하나로 소개되며, 출퇴근길 정서를 담은 장소로 꼽힙니다. 구체적인 장면은 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/aPugCwLKHV",
+      "https://news.tf.co.kr/read/ogmeta/2295816.htm"
+    ]
+  },
+  {
+    "id": "eb6b47ae-d29c-5b8b-be16-e27ed6b7d373",
+    "course": "《나의 아저씨》 촬영지 모음",
+    "work": "나의 아저씨",
+    "name_ko": "서강껍데기집 (백빈건널목 인근)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "서울 용산구 백빈건널목 인근 (상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "삼형제가 모여 앉아 술잔을 기울이던 곳으로 소개됩니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/aPugCwLKHV"
+    ]
+  },
+  {
+    "id": "075d4fb7-2f44-5220-817e-b82a7855d479",
+    "course": "《나의 아저씨》 촬영지 모음",
+    "work": "나의 아저씨",
+    "name_ko": "낙산공원 제2전망장",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "서울 낙산공원 제2전망장 (배드민턴장 앞, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "지안이 하루 종일 집안에만 있어 답답해하는 할머니를 카트에 태우고 나와 달구경을 하는 장소입니다. 제2전망장 배드민턴장 앞으로 소개됩니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/aPugCwLKHV"
+    ]
+  },
+  {
+    "id": "9bc2e0b6-18ac-57f6-a2fc-16b7ebc044f3",
+    "course": "《나의 아저씨》 촬영지 모음",
+    "work": "나의 아저씨",
+    "name_ko": "강화 정수사",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "인천 강화군 화도 (정수사, 상세 주소 확인 필요)",
+    "current_lat": 37.607782286995,
+    "current_lng": 126.44560353562,
+    "current_coord_as_address": "인천광역시 강화군 화도면 해안남로1258번길 142",
+    "scene_ko": "정희와 사귀었다가 출가한 겸덕이 지내는 절로 나온 곳입니다.",
+    "known_source_urls": [
+      "https://v.daum.net/v/aPugCwLKHV"
+    ]
+  },
+  {
+    "id": "79b6dd9d-ff08-5fbb-832a-200b5f7c8a3b",
+    "course": "《미스터 션샤인》 촬영지 모음",
+    "work": "미스터 션샤인",
+    "name_ko": "안동 만휴정",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경북 안동시 길안면 묵계리 (만휴정)",
+    "current_lat": 36.41044601464208,
+    "current_lng": 128.90985170979334,
+    "current_coord_as_address": "경상북도 안동시 길안면 묵계하리길 42",
+    "scene_ko": "도공 황은산의 도자기 작업장이자 의병들의 비밀 아지트로 나온 곳입니다. 정자 앞 다리를 건너는 장면과 유진 초이가 고애신에게 사랑을 고백하는 장면이 이곳에서 촬영된 것으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.imaeil.com/page/view/2018092401494949358",
+      "https://www.seoul.co.kr/news/2018/09/04/20180904030001",
+      "https://www.wikitree.co.kr/articles/1090884",
+      "https://www.imaeil.com/page/view/2021010900122097132"
+    ]
+  },
+  {
+    "id": "f8e28636-2044-5554-a0bf-a70838b5ffe7",
+    "course": "《미스터 션샤인》 촬영지 모음",
+    "work": "미스터 션샤인",
+    "name_ko": "안동 고산정",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경북 안동시 도산면 가송리 (고산정)",
+    "current_lat": 36.7676870297818,
+    "current_lng": 128.892122846986,
+    "current_coord_as_address": "경상북도 안동시 도산면 가송길 177-42",
+    "scene_ko": "2화에서 주모가 운영하는 주막과 나루터의 배경으로 나왔고, 얼어붙은 강 위에서 유진 초이와 고애신이 대화하는 장면의 촬영지로 소개됩니다. 두 주인공이 배를 타고 떠나는 나루터라는 설명도 있습니다. 고산정 일원은 2025년 10월 국가지정 명승으로 지정 예고되었습니다.",
+    "known_source_urls": [
+      "https://www.imaeil.com/page/view/2018092401494949358",
+      "https://www.imaeil.com/page/view/2021010900122097132",
+      "https://www.wikitree.co.kr/articles/1090884",
+      "https://www.insight.co.kr/news/526201"
+    ]
+  },
+  {
+    "id": "1e56e33c-e89e-5c53-8cfb-d7d7207050c0",
+    "course": "《기생충》 촬영지 모음",
+    "work": "기생충",
+    "name_ko": "기택 동네 계단 (손기정로6길)",
+    "spot_type": "FILMING",
+    "check_type": "COORD_CONFLICT",
+    "stored_address": "서울 마포구 손기정로6길",
+    "current_lat": 37.5567141213675,
+    "current_lng": 126.961299376041,
+    "current_coord_as_address": "서울 마포구 아현동 729",
+    "scene_ko": "영화에서 기택 가족이 사는 동네의 계단으로 나온 곳입니다. 돼지슈퍼 옆 골목 끝에 있는 계단으로 소개됩니다. 실제 주민이 사는 주택가이므로 조용히 둘러보세요.",
+    "known_source_urls": [
+      "https://mediahub.seoul.go.kr/archives/1268956",
+      "https://mediahub.seoul.go.kr/archives/1502154"
+    ]
+  },
+  {
+    "id": "b4fa85be-b200-577b-8c61-a4f890e90157",
+    "course": "《기생충》 촬영지 모음",
+    "work": "기생충",
+    "name_ko": "건국대학교 실내체육관",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "서울 광진구 건국대학교 (실내체육관, 상세 주소 확인 필요)",
+    "current_lat": 37.5444634269904,
+    "current_lng": 127.079816240262,
+    "current_coord_as_address": "서울특별시 광진구 능동로 120",
+    "scene_ko": "기택 가족의 반지하 집이 폭우로 침수된 뒤 이재민들을 위한 임시 대피소로 쓰인 장면의 촬영지로 소개됩니다.",
+    "known_source_urls": [
+      "https://mediahub.seoul.go.kr/archives/1285693"
+    ]
+  },
+  {
+    "id": "05fee7c8-42c3-5293-896f-5a7a95c25ce5",
+    "course": "《웰컴투 삼달리》 제주 촬영지 모음",
+    "work": "웰컴투 삼달리",
+    "name_ko": "럭키편의점 촬영지 (오조리 마을 골목)",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "제주 서귀포시 성산읍 오조리 (마을 골목, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "드라마 속 \"럭키편의점\"의 촬영지로, 오조리 마을 골목 안에 있다고 소개됩니다. 마을 매점으로 나왔다는 설명도 있습니다. 구체적인 장면은 확인되지 않았습니다. 마을 골목은 일반 차량 진입이 금지되어 지정 주차장을 이용해야 합니다.",
+    "known_source_urls": [
+      "https://www.telltrip.com/domestic-travel/seogwipo-ojo-port-welcometo-samdalri-filming-site/",
+      "https://www.trvlogue.com/ko/ojo-port-jeju-review"
+    ]
+  },
+  {
+    "id": "ce1df9c6-7d14-52ab-a661-a41000702b97",
+    "course": "《웰컴투 삼달리》 제주 촬영지 모음",
+    "work": "웰컴투 삼달리",
+    "name_ko": "도두봉",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "제주 제주시 도두동 (도두봉, 상세 주소 확인 필요)",
+    "current_lat": 33.507907109462536,
+    "current_lng": 126.46837214335847,
+    "current_coord_as_address": "제주특별자치도 제주시 도두일동 산 2",
+    "scene_ko": "촬영지 중 한 곳으로 정리된 오름으로, 제주국제공항 바로 옆에 있어 비행기가 뜨고 내리는 모습과 바다를 함께 볼 수 있습니다. 구체적인 장면은 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://pickle.plus/blog/%EC%9B%B0%EC%BB%B4%ED%88%AC%EC%82%BC%EB%8B%AC%EB%A6%AC-%EC%A4%84%EA%B1%B0%EB%A6%AC-%EC%B6%9C%EC%97%B0%EC%A7%84-%EC%B4%AC%EC%98%81%EC%A7%80-%EB%8B%A4%EC%8B%9C%EB%B3%B4%EA%B8%B0",
+      "https://www.visitjeju.net/u/3gK"
+    ]
+  },
+  {
+    "id": "48404de4-3152-5230-a326-2f0ff8450291",
+    "course": "《만약에 우리》 촬영지 모음",
+    "work": "만약에 우리",
+    "name_ko": "남해 지족마을",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경남 남해군 (지족마을, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "영화의 주 배경으로, 은호와 정원의 공유된 기억이 모여 있는 마을로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1107655"
+    ]
+  },
+  {
+    "id": "a54ebc5f-b1b0-5816-a0c4-77714c86e28e",
+    "course": "《만약에 우리》 촬영지 모음",
+    "work": "만약에 우리",
+    "name_ko": "지족반점 (영화 속 은호식당)",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경남 남해군 지족마을 (상세 주소 확인 필요)",
+    "current_lat": 34.8305732678205,
+    "current_lng": 128.003918157618,
+    "current_coord_as_address": "경상남도 남해군 삼동면 동부대로1876번길 40",
+    "scene_ko": "영화에서 \"은호식당\"으로 나온 가게로, 두 사람의 일상이 이어지는 주요 공간으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1107655"
+    ]
+  },
+  {
+    "id": "9ebf79a4-0dd4-57e4-951c-a901f79345e7",
+    "course": "《만약에 우리》 촬영지 모음",
+    "work": "만약에 우리",
+    "name_ko": "남해 죽방렴",
+    "spot_type": "FILMING",
+    "check_type": "WEAK_ADDRESS",
+    "stored_address": "경남 남해군 (죽방렴, 상세 주소 확인 필요)",
+    "current_lat": 34.8326445389062,
+    "current_lng": 127.998009667553,
+    "current_coord_as_address": "경남 남해군 삼동면 지족리 341-3",
+    "scene_ko": "은호와 정원이 다시 만나 서로의 마음을 확인하는 장면의 배경으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1107655"
+    ]
+  },
+  {
+    "id": "18c2e270-493c-5ad2-8701-bde6d9f24fc1",
+    "course": "《만약에 우리》 촬영지 모음",
+    "work": "만약에 우리",
+    "name_ko": "태안 파도리해수욕장",
+    "spot_type": "FILMING",
+    "check_type": "COORD_CONFLICT",
+    "stored_address": "충남 태안군 (파도리해수욕장, 상세 주소 확인 필요)",
+    "current_lat": 36.73898076010471,
+    "current_lng": 126.13358173561522,
+    "current_coord_as_address": null,
+    "scene_ko": "은호와 정원이 바다에서 함께 시간을 보내는 장면의 배경으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1107655"
+    ]
+  },
+  {
+    "id": "30ecf20e-d7a4-523e-8c24-3c4e8b9e7187",
+    "course": "《만약에 우리》 촬영지 모음",
+    "work": "만약에 우리",
+    "name_ko": "신당동 다산성곽길",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "서울 중구 신당동 (다산성곽길, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "짧은 데이트 장면이 촬영된 곳으로 소개됩니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1107655"
+    ]
+  },
+  {
+    "id": "ee66404b-948a-53c6-9346-7778c40e6abd",
+    "course": "《만약에 우리》 촬영지 모음",
+    "work": "만약에 우리",
+    "name_ko": "카페 더엠 이천본점",
+    "spot_type": "FILMING",
+    "check_type": "NO_COORD",
+    "stored_address": "경기 이천시 (카페 더엠 이천본점, 상세 주소 확인 필요)",
+    "current_lat": null,
+    "current_lng": null,
+    "current_coord_as_address": null,
+    "scene_ko": "영화의 마지막 장면 촬영지로 보도되었습니다. 해당 기사는 영화를 본 뒤 세부 내용을 직접 확인해 보라고 안내합니다. 구체적인 장면은 확인되지 않았습니다.",
+    "known_source_urls": [
+      "https://www.wikitree.co.kr/articles/1107655"
+    ]
+  }
+]
