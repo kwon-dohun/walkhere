@@ -166,8 +166,9 @@ export interface ImportStats {
 /** 장르 문자열 -> 드라마/영화. 둘 다 아니면 null (예능, 다큐, 광고, 뮤직비디오 등은 제외) */
 export function classifyMedia(genre: string): MediaType | null {
   const text = genre.normalize('NFKC');
-  if (text.includes('드라마')) return 'drama';
-  if (text.includes('영화')) return 'movie';
+  const lower = text.trim().toLowerCase();
+  if (text.includes('드라마') || lower === 'drama') return 'drama';
+  if (text.includes('영화') || lower === 'movie') return 'movie';
   return null;
 }
 
