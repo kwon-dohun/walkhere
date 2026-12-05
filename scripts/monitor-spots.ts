@@ -10,6 +10,7 @@
  * 실행:
  *   npm run monitor:spots                  # 공개(is_published) 코스의 스팟만 점검
  *   npm run monitor:spots -- --all         # 비공개 초안 코스도 점검
+ *   npm run monitor:spots -- --include-public  # 공공데이터(PUBLIC_DATA) 촬영지 모음도 점검 (기본은 제외: 수천 곳이라 카카오 호출이 많음)
  *   npm run monitor:spots -- --out my.md   # 리포트 경로 지정 (기본 monitor-report.md)
  *   npm run monitor:spots -- --no-webhook  # 웹훅 알림을 보내지 않음
  *
@@ -109,15 +110,18 @@ function sleep(ms: number): Promise<void> {
 
 interface CliOptions {
   includeDrafts: boolean;
+  /** 공공데이터 기반(PUBLIC_DATA) 촬영지 모음도 점검할지. 기본 false */
+  includePublic: boolean;
   outPath: string;
   sendWebhook: boolean;
 }
 
 function parseArgs(argv: string[]): CliOptions {
-  const options: CliOptions = { includeDrafts: false, outPath: 'monitor-report.md', sendWebhook: true };
+  const options: CliOptions = { includeDrafts: false, includePublic: false, outPath: 'monitor-report.md', sendWebhook: true };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--all') options.includeDrafts = true;
+    else if (arg === '--include-public') options.includePublic = true;
     else if (arg === '--no-webhook') options.sendWebhook = false;
     else if (arg === '--out' && argv[i + 1]) {
       options.outPath = argv[i + 1];
@@ -460,11 +464,19 @@ async function main(): Promise<void> {
   }
 
   const targets: Array<{ walk: Walk; spot: Spot }> = [];
+  let skippedPublicSpots = 0;
   for (const walk of parsed.data.walks) {
     if (!options.includeDrafts && !walk.is_published) continue;
+    if (walk.data_tier === 'PUBLIC_DATA' && !options.includePublic) {
+      skippedPublicSpots += walk.spots.length;
+      continue;
+    }
     for (const spot of [...walk.spots].sort((a, b) => a.order_index - b.order_index)) targets.push({ walk, spot });
   }
   console.log(`점검 대상: ${targets.length}곳 (${options.includeDrafts ? '초안 포함' : '공개 코스만'})`);
+  if (skippedPublicSpots > 0) {
+    console.log(`공공데이터(PUBLIC_DATA) 코스의 스팟 ${skippedPublicSpots}곳은 점검에서 제외했습니다 (--include-public 으로 포함).`);
+  }
 
   const results: CheckResult[] = [];
   try {

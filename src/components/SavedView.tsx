@@ -6,11 +6,11 @@ import { useMemo } from 'react';
 import { getDictionary, type Locale } from '@/lib/i18n';
 import { withPreview } from '@/lib/preview';
 import { useSavedWalks } from '@/lib/saved-walks';
-import type { WalkWithRelations } from '@/lib/schema';
+import type { WalkListItem } from '@/lib/walk-list';
 import WalkCard from './WalkCard';
 
 interface SavedViewProps {
-  walks: WalkWithRelations[];
+  walks: WalkListItem[];
   lang: Locale;
   preview?: boolean;
 }
@@ -23,7 +23,7 @@ export default function SavedView({ walks, lang, preview = false }: SavedViewPro
   const savedWalks = useMemo(() => {
     const byId = new Map(walks.map((walk) => [walk.id, walk]));
     // 저장한 순서(최근 저장이 먼저)를 유지하고, 더 이상 존재하지 않는 코스는 건너뜁니다.
-    return savedIds.map((id) => byId.get(id)).filter((walk): walk is WalkWithRelations => walk !== undefined);
+    return savedIds.map((id) => byId.get(id)).filter((walk): walk is WalkListItem => walk !== undefined);
   }, [savedIds, walks]);
 
   if (!ready) {

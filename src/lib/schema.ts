@@ -34,11 +34,19 @@ export const DIFFICULTIES = ['easy', 'moderate', 'hard'] as const;
 
 /**
  * 코스 형식
- * - WALK          : 도보 코스
- * - TRANSIT_MINI  : 지하철+도보 (역 단위로 묶은 미니 코스)
- * - DRIVE_DAY_TRIP: 차량 당일치기
+ * - WALK            : 도보 코스
+ * - TRANSIT_MINI    : 지하철+도보 (역 단위로 묶은 미니 코스)
+ * - DRIVE_DAY_TRIP  : 차량 당일치기
+ * - SPOT_COLLECTION : 촬영지 모음. 정해진 동선이 없으므로 지도에 핀만 표시하고 Polyline 을 긋지 않습니다.
  */
-export const COURSE_FORMATS = ['WALK', 'TRANSIT_MINI', 'DRIVE_DAY_TRIP'] as const;
+export const COURSE_FORMATS = ['WALK', 'TRANSIT_MINI', 'DRIVE_DAY_TRIP', 'SPOT_COLLECTION'] as const;
+
+/**
+ * 데이터 등급
+ * - CURATED     : 사람이 직접 검수·작성한 코스 (기본값)
+ * - PUBLIC_DATA : 공공데이터(예: 한국문화정보원 영상 촬영지 CSV)를 가공해 자동 생성한 코스. 현장 미검수.
+ */
+export const DATA_TIERS = ['CURATED', 'PUBLIC_DATA'] as const;
 
 /** 휴무 요일 코드 (월요일 시작) */
 export const DAY_CODES = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'] as const;
@@ -56,6 +64,7 @@ export const SpotTypeSchema = z.enum(SPOT_TYPES);
 export const SiteStatusSchema = z.enum(SITE_STATUSES);
 export const ReportTypeSchema = z.enum(REPORT_TYPES);
 export const CourseFormatSchema = z.enum(COURSE_FORMATS);
+export const DataTierSchema = z.enum(DATA_TIERS);
 export const DayCodeSchema = z.enum(DAY_CODES);
 export const AccessStatusSchema = z.enum(ACCESS_STATUSES);
 
@@ -151,8 +160,10 @@ export const WalkBaseSchema = z.object({
   difficulty: z.enum(DIFFICULTIES).nullable(),
   transport_note_ko: z.string().nullable(),
   transport_note_en: z.string().nullable(),
-  /** 코스 형식 (도보 / 지하철+도보 / 차량 당일치기) */
+  /** 코스 형식 (도보 / 지하철+도보 / 차량 당일치기 / 촬영지 모음) */
   course_format: CourseFormatSchema,
+  /** 데이터 등급. 기존 데이터에는 이 필드가 없으므로 비어 있으면 CURATED 로 읽습니다. */
+  data_tier: DataTierSchema.default('CURATED'),
   is_trending: z.boolean(),
   /** 검수 완료된 코스만 true. false 면 ?preview=true 로만 볼 수 있음 */
   is_published: z.boolean(),
@@ -174,6 +185,7 @@ export type SpotType = z.infer<typeof SpotTypeSchema>;
 export type SiteStatus = z.infer<typeof SiteStatusSchema>;
 export type ReportType = z.infer<typeof ReportTypeSchema>;
 export type CourseFormat = z.infer<typeof CourseFormatSchema>;
+export type DataTier = z.infer<typeof DataTierSchema>;
 export type DayCode = z.infer<typeof DayCodeSchema>;
 export type AccessStatus = z.infer<typeof AccessStatusSchema>;
 export type WalkRow = z.infer<typeof WalkRowSchema>;

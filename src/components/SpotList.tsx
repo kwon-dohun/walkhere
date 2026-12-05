@@ -15,10 +15,12 @@ interface SpotListProps {
   regionHint: string;
   /** 스팟 카드의 [포토카드 만들기] 버튼 */
   onPhotoCard: (spot: Spot) => void;
+  /** 스팟 사이에 세로 연결선(동선)을 그릴지. 촬영지 모음(SPOT_COLLECTION)은 false. 기본 true */
+  connected?: boolean;
 }
 
 /** 스팟 타임라인 + Show to Driver / 현장 상태 제보 모달 상태 관리 */
-export default function SpotList({ spots, lang, regionHint, onPhotoCard }: SpotListProps) {
+export default function SpotList({ spots, lang, regionHint, onPhotoCard, connected = true }: SpotListProps) {
   const t = getDictionary(lang);
   const [driverSpot, setDriverSpot] = useState<Spot | null>(null);
   const [reportSpot, setReportSpot] = useState<Spot | null>(null);
@@ -49,7 +51,7 @@ export default function SpotList({ spots, lang, regionHint, onPhotoCard }: SpotL
             spot={spot}
             lang={lang}
             regionHint={regionHint}
-            isLast={index === spots.length - 1}
+            isLast={!connected || index === spots.length - 1}
             onShowDriver={setDriverSpot}
             onReport={setReportSpot}
             onPhotoCard={onPhotoCard}

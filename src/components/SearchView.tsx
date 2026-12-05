@@ -4,13 +4,13 @@ import Fuse from 'fuse.js';
 import { Search, SearchX, X } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { getDictionary, type Locale } from '@/lib/i18n';
-import type { WalkWithRelations } from '@/lib/schema';
+import type { WalkListItem } from '@/lib/walk-list';
 import RequestWalkModal from './RequestWalkModal';
 import Toast from './Toast';
 import WalkCard from './WalkCard';
 
 interface SearchViewProps {
-  walks: WalkWithRelations[];
+  walks: WalkListItem[];
   lang: Locale;
   preview?: boolean;
 }
@@ -28,7 +28,7 @@ function nonEmpty(values: Array<string | null>): string[] {
   return values.filter((v): v is string => v !== null && v.trim() !== '');
 }
 
-function toDoc(walk: WalkWithRelations): SearchDoc {
+function toDoc(walk: WalkListItem): SearchDoc {
   return {
     walkId: walk.id,
     // 모든 언어의 이름을 함께 색인해 어느 언어로 검색해도 찾을 수 있게 합니다 (빈 번역은 제외).
@@ -71,7 +71,7 @@ export default function SearchView({ walks, lang, preview = false }: SearchViewP
     return fuse
       .search(trimmed)
       .map((hit) => byId.get(hit.item.walkId))
-      .filter((walk): walk is WalkWithRelations => walk !== undefined);
+      .filter((walk): walk is WalkListItem => walk !== undefined);
   }, [fuse, trimmed, walks]);
 
   const closeRequest = useCallback(() => setRequestOpen(false), []);

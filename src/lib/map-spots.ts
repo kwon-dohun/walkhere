@@ -17,6 +17,8 @@ export interface MapSpot {
   closedDays: DayCode[] | null;
   /** 핀 색 (작품 대표색, #rrggbb) */
   color: string;
+  /** 공공데이터 기반(현장 미검수) 코스의 스팟이면 true — 미니 카드에 안내 배지를 붙입니다 */
+  publicData: boolean;
 }
 
 /**
@@ -43,6 +45,7 @@ export function buildMapSpots(walks: WalkWithRelations[], lang: Locale): MapSpot
         lng: coords.lng,
         closedDays: spot.closed_days,
         color,
+        publicData: walk.data_tier === 'PUBLIC_DATA',
       });
     }
   }

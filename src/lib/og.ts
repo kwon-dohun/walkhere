@@ -1,5 +1,5 @@
 /**
- * OpenGraph 이미지(next/og, Edge Runtime) 공용 유틸.
+ * OpenGraph 이미지(next/og) 공용 유틸. 홈 이미지는 Edge, 코스 이미지는 Node.js 런타임에서 실행됩니다.
  *
  * CJK 폰트 처리 (한국어 / 일본어 / 번체 중국어):
  *  - Edge 에서는 파일 시스템 폰트를 읽을 수 없으므로 Google Fonts(Noto Sans KR / JP / TC)를 fetch 합니다.

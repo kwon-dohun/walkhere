@@ -1,25 +1,16 @@
 import { ImageResponse } from 'next/og';
+import { courseFormatLabel } from '@/lib/course-format';
 import { getWalkBySlug } from '@/lib/data';
-import { defaultLocale, field, getDictionary, isLocale, type Dict, type Locale } from '@/lib/i18n';
+import { defaultLocale, field, getDictionary, isLocale, type Locale } from '@/lib/i18n';
 import { loadOgFonts, OG_CONTENT_TYPE, OG_SIZE } from '@/lib/og';
-import type { CourseFormat } from '@/lib/schema';
 import { getThemeStops } from '@/lib/theme';
 
-// Edge 에서 실행: 폰트는 Google Fonts 서브셋을 fetch 합니다 (src/lib/og.ts 참고).
-export const runtime = 'edge';
+// Node.js 런타임에서 실행합니다. (v4.1) 코스가 수백 개로 늘면 data/initial-walks.json 이 수 MB 가 되는데,
+// Edge 런타임은 함수 크기 제한이 작아 이 JSON 을 번들에 넣을 수 없습니다.
+// 폰트는 Google Fonts 서브셋을 fetch 합니다 (src/lib/og.ts 참고).
+export const runtime = 'nodejs';
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-
-function formatLabel(t: Dict, format: CourseFormat): string {
-  switch (format) {
-    case 'TRANSIT_MINI':
-      return t.courseFormatTransit;
-    case 'DRIVE_DAY_TRIP':
-      return t.courseFormatDrive;
-    default:
-      return t.courseFormatWalk;
-  }
-}
 
 export default async function Image({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang: rawLang, slug } = await params;
@@ -37,6 +28,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
         requestedT.courseFormatWalk,
         requestedT.courseFormatTransit,
         requestedT.courseFormatDrive,
+        requestedT.courseFormatCollection,
         requestedT.spotsCount,
         requestedT.mediaDrama,
         requestedT.mediaMovie,
@@ -109,7 +101,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
               fontWeight: 900,
             }}
           >
-            {formatLabel(t, walk.course_format)}
+            {courseFormatLabel(t, walk.course_format)}
           </div>
         </div>
 

@@ -4,12 +4,13 @@ import { Crosshair, Loader2, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { formatClosedDays, getKstDayCode, isClosedToday } from '@/lib/closed-days';
+import { courseFormatLabel } from '@/lib/course-format';
 import { distanceKm } from '@/lib/geo';
-import { getDictionary, type Locale } from '@/lib/i18n';
+import { getDictionary, type Dict, type Locale } from '@/lib/i18n';
 import { KAKAO_APP_KEY, loadKakaoSdk } from '@/lib/kakao-sdk';
 import type { MapSpot } from '@/lib/map-spots';
 import { withPreview } from '@/lib/preview';
-import type { CourseFormat, DayCode } from '@/lib/schema';
+import { COURSE_FORMATS, type CourseFormat, type DayCode } from '@/lib/schema';
 
 interface GlobalMapViewProps {
   /** 서버에서 만든 지도용 스팟 (유효 좌표가 있는 것만, 공개 코스 / preview 시 초안 포함) */
@@ -33,6 +34,17 @@ const RADIUS_OPTIONS: readonly Radius[] = [5, 20, 'all'];
 /** 대한민국 중심부 (전체 보기 초기 화면) */
 const KOREA_CENTER = { lat: 36.4, lng: 127.9 };
 const USER_DOT_CLASS = 'walkhere-user-dot';
+/** 지도를 못 쓸 때 보여주는 목록은 이만큼씩만 그리고 [더 보기]로 늘립니다 (스팟이 수천 개여도 목록이 무겁지 않게) */
+const FALLBACK_PAGE_SIZE = 50;
+/** 같은 색·상태의 핀은 MarkerImage 한 개를 공유합니다. 마커 수천 개가 이미지 객체를 하나씩 만들지 않도록 */
+const CLOSED_PIN_COLOR = '#94a3b8';
+
+interface MarkerEntry {
+  marker: kakao.maps.Marker;
+  handler: () => void;
+  /** 오늘 휴무라 회색 핀으로 그렸는지 (오늘 요일이 정해지면 핀을 다시 그려야 하므로 기억해 둡니다) */
+  closed: boolean;
+}
 
 /** 작품 대표색으로 칠한 핀 이미지(SVG data URI). 오늘 휴무인 핀은 회색으로 흐리게 보여줍니다. */
 function pinImageSrc(color: string): string {
@@ -43,24 +55,17 @@ function pinImageSrc(color: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-function formatLabel(t: ReturnType<typeof getDictionary>, format: FormatFilter): string {
-  switch (format) {
-    case 'WALK':
-      return t.courseFormatWalk;
-    case 'TRANSIT_MINI':
-      return t.courseFormatTransit;
-    case 'DRIVE_DAY_TRIP':
-      return t.courseFormatDrive;
-    default:
-      return t.mapFormatAll;
-  }
+function formatLabel(t: Dict, format: FormatFilter): string {
+  return format === 'ALL' ? t.mapFormatAll : courseFormatLabel(t, format);
 }
 
-const FORMAT_FILTERS: readonly FormatFilter[] = ['ALL', 'WALK', 'TRANSIT_MINI', 'DRIVE_DAY_TRIP'];
+const FORMAT_FILTERS: readonly FormatFilter[] = ['ALL', ...COURSE_FORMATS];
 
 /**
  * "내 주변 성지" 통합 지도.
  * - 카카오맵 MarkerClusterer 로 모든 스팟 핀을 묶어 보여줍니다 (줌아웃 시 자동 클러스터링).
+ * - 스팟이 수천 개여도 버티도록: 핀 이미지는 색/상태별로 한 번만 만들어 공유하고, 필터가 바뀌면 전체를 지우고 다시 만들지 않고
+ *   "추가·삭제된 마커만" 클러스터러에 반영한 뒤 한 번만 다시 그립니다.
  * - [내 위치] + 반경(5km / 20km / 전체), [오늘 영업 중만 보기](KST), 코스 형식 필터.
  * - 핀을 누르면 하단에 스팟명 / 작품명 / 오늘 휴무 여부 / [코스 보러가기] 미니 카드가 뜹니다.
  * - 앱 키가 없거나 SDK 로딩에 실패해도 에러 없이 안내와 스팟 목록을 보여줍니다.
@@ -82,6 +87,11 @@ export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewPro
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<kakao.maps.Map | null>(null);
   const clustererRef = useRef<kakao.maps.MarkerClusterer | null>(null);
+  /** spot.id -> 현재 클러스터러에 올라간 마커 (필터가 바뀔 때 차이만 반영하려고 보관) */
+  const markerCacheRef = useRef<Map<string, MarkerEntry>>(new Map());
+  /** 핀 색상별 MarkerImage 캐시 (지도를 새로 만들 때 비웁니다) */
+  const pinImageCacheRef = useRef<Map<string, kakao.maps.MarkerImage>>(new Map());
+  const [fallbackLimit, setFallbackLimit] = useState(FALLBACK_PAGE_SIZE);
 
   useEffect(() => {
     setToday(getKstDayCode());
@@ -124,7 +134,7 @@ export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewPro
         map.setZoomable(true);
         map.addControl(new maps.ZoomControl(), maps.ControlPosition.RIGHT);
 
-        // 클러스터 원: 개수가 많을수록 크고 진하게 (calculator 경계 10 / 30)
+        // 클러스터 원: 개수가 많을수록 크고 진하게 (calculator 경계 10 / 30 / 100, 스타일 4개)
         const clusterBase = {
           color: '#ffffff',
           textAlign: 'center',
@@ -138,11 +148,12 @@ export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewPro
           minLevel: 5,
           minClusterSize: 2,
           gridSize: 60,
-          calculator: [10, 30],
+          calculator: [10, 30, 100],
           styles: [
             { ...clusterBase, width: '40px', height: '40px', lineHeight: '36px', background: 'rgba(15,118,110,0.92)', fontSize: '14px' },
             { ...clusterBase, width: '50px', height: '50px', lineHeight: '46px', background: 'rgba(19,78,74,0.94)', fontSize: '15px' },
             { ...clusterBase, width: '60px', height: '60px', lineHeight: '56px', background: 'rgba(4,47,46,0.96)', fontSize: '16px' },
+            { ...clusterBase, width: '70px', height: '70px', lineHeight: '66px', background: 'rgba(2,32,31,0.97)', fontSize: '17px' },
           ],
         });
 
@@ -165,6 +176,13 @@ export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewPro
     return () => {
       cancelled = true;
       cleanups.forEach((fn) => fn());
+      const maps = window.kakao?.maps;
+      if (maps) {
+        markerCacheRef.current.forEach(({ marker, handler }) => maps.event.removeListener(marker, 'click', handler));
+      }
+      markerCacheRef.current.forEach(({ marker }) => marker.setMap(null));
+      markerCacheRef.current.clear();
+      pinImageCacheRef.current.clear();
       clustererRef.current?.clear();
       clustererRef.current = null;
       mapRef.current = null;
@@ -172,20 +190,47 @@ export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewPro
     };
   }, [spots.length]);
 
-  // ---- 필터 결과에 맞춰 마커 갱신 ----
+  // ---- 필터 결과에 맞춰 마커 갱신 (바뀐 마커만 반영) ----
+  // 필터를 바꿀 때마다 마커 수천 개를 지우고 다시 만들면 버벅이므로,
+  // 이미 올라가 있는 마커는 그대로 두고 "새로 보여야 할 것"만 추가, "더는 안 보여야 할 것"만 삭제합니다.
   useEffect(() => {
     const maps = window.kakao?.maps;
     const clusterer = clustererRef.current;
     if (mapStatus !== 'ready' || !maps || !clusterer) return;
 
-    const listeners: Array<{ marker: kakao.maps.Marker; handler: () => void }> = [];
-    const markers = filtered.map((spot) => {
+    const cache = markerCacheRef.current;
+    const imageCache = pinImageCacheRef.current;
+    const wanted = new Set<string>();
+    const toAdd: kakao.maps.Marker[] = [];
+    const toRemove: kakao.maps.Marker[] = [];
+
+    const dropEntry = (id: string, entry: MarkerEntry) => {
+      maps.event.removeListener(entry.marker, 'click', entry.handler);
+      toRemove.push(entry.marker);
+      cache.delete(id);
+    };
+
+    const pinImage = (color: string): kakao.maps.MarkerImage => {
+      let image = imageCache.get(color);
+      if (!image) {
+        image = new maps.MarkerImage(pinImageSrc(color), new maps.Size(30, 40), { offset: new maps.Point(15, 39) });
+        imageCache.set(color, image);
+      }
+      return image;
+    };
+
+    for (const spot of filtered) {
+      wanted.add(spot.id);
       const closed = today !== null && isClosedToday(spot.closedDays, today);
+      const existing = cache.get(spot.id);
+      if (existing) {
+        if (existing.closed === closed) continue; // 이미 같은 모양으로 올라가 있음
+        dropEntry(spot.id, existing); // 오늘 요일이 정해져 회색/원래 색이 바뀐 핀만 다시 만듭니다
+      }
+
       const marker = new maps.Marker({
         position: new maps.LatLng(spot.lat, spot.lng),
-        image: new maps.MarkerImage(pinImageSrc(closed ? '#94a3b8' : spot.color), new maps.Size(30, 40), {
-          offset: new maps.Point(15, 39),
-        }),
+        image: pinImage(closed ? CLOSED_PIN_COLOR : spot.color),
         title: spot.name,
         clickable: true,
       });
@@ -194,27 +239,31 @@ export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewPro
         mapRef.current?.panTo(new maps.LatLng(spot.lat, spot.lng));
       };
       maps.event.addListener(marker, 'click', handler);
-      listeners.push({ marker, handler });
-      return marker;
-    });
+      cache.set(spot.id, { marker, handler, closed });
+      toAdd.push(marker);
+    }
 
-    clusterer.clear();
-    clusterer.addMarkers(markers);
+    for (const [id, entry] of [...cache.entries()]) {
+      if (!wanted.has(id)) dropEntry(id, entry);
+    }
 
-    return () => {
-      listeners.forEach(({ marker, handler }) => maps.event.removeListener(marker, 'click', handler));
-      clusterer.clear();
-      markers.forEach((marker) => marker.setMap(null));
-    };
+    // nodraw=true 로 모아서 반영하고, 마지막에 한 번만 다시 그립니다.
+    if (toRemove.length > 0) clusterer.removeMarkers(toRemove, true);
+    if (toAdd.length > 0) clusterer.addMarkers(toAdd, true);
+    if (toRemove.length > 0 || toAdd.length > 0) clusterer.redraw();
   }, [filtered, mapStatus, today]);
 
   // ---- 필터가 바뀌면 보이는 스팟에 맞게 화면 맞춤 (핀 선택만으로는 다시 맞추지 않음) ----
+  // 스팟이 수천 개여도 비용이 일정하도록 id 목록을 이어 붙이지 않고, 필터 값과 결과 개수로 키를 만듭니다.
   const fitKey = useMemo(
     () =>
-      `${filtered.map((spot) => spot.id).join(',')}|${
-        radiusActive && userPos ? `${radius}:${userPos.lat.toFixed(4)},${userPos.lng.toFixed(4)}` : 'x'
-      }`,
-    [filtered, radiusActive, radius, userPos],
+      [
+        format,
+        onlyOpen && today !== null ? 'open' : 'all',
+        radiusActive && userPos ? `${radius}:${userPos.lat.toFixed(4)},${userPos.lng.toFixed(4)}` : 'x',
+        filtered.length,
+      ].join('|'),
+    [format, onlyOpen, today, radiusActive, radius, userPos, filtered.length],
   );
   const latest = useRef({ filtered, userPos, radius, radiusActive });
   useEffect(() => {
@@ -464,6 +513,11 @@ export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewPro
                   <p className="truncate text-base font-extrabold leading-snug">{selected.name}</p>
                   <p className="truncate text-sm text-slate-600">{selected.workTitle}</p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {selected.publicData ? (
+                      <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">
+                        {t.dataTierPublicBadge}
+                      </span>
+                    ) : null}
                     {selectedClosedToday ? (
                       <span className="rounded-full bg-red-600 px-2.5 py-1 text-xs font-extrabold text-white">
                         {t.closedToday}
@@ -501,7 +555,7 @@ export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewPro
             <p className="mt-2 text-sm text-slate-600">{t.mapNoneMatch}</p>
           ) : (
             <ul className="mt-2 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
-              {filtered.map((spot) => (
+              {filtered.slice(0, fallbackLimit).map((spot) => (
                 <li key={spot.id}>
                   <Link
                     href={withPreview(`/${lang}/walks/${spot.walkSlug}`, preview)}
@@ -514,6 +568,22 @@ export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewPro
               ))}
             </ul>
           )}
+          {filtered.length > fallbackLimit ? (
+            <div className="mt-4 flex flex-col items-center gap-2">
+              <p role="status" aria-live="polite" className="text-xs font-semibold text-slate-500">
+                {t.loadMoreStatus
+                  .replace('{shown}', String(fallbackLimit))
+                  .replace('{total}', String(filtered.length))}
+              </p>
+              <button
+                type="button"
+                onClick={() => setFallbackLimit((current) => current + FALLBACK_PAGE_SIZE)}
+                className="min-h-11 rounded-full border border-slate-300 bg-white px-6 text-sm font-bold text-slate-800 hover:border-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+              >
+                {t.loadMore}
+              </button>
+            </div>
+          ) : null}
         </div>
       )}
     </div>

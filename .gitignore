@@ -23,3 +23,8 @@ monitor-report.md
 
 # vercel
 .vercel
+
+# v4.1 대량 적재: 원본 CSV(용량이 큼)와 병합 직전 백업은 저장소에 올리지 않습니다
+data/raw/*.csv
+data/initial-walks.json.bak
+data/initial-walks.json.tmp

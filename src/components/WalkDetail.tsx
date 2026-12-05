@@ -4,6 +4,7 @@ import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getKstDayCode, isClosedToday } from '@/lib/closed-days';
+import { hasRoute } from '@/lib/course-format';
 import { hasValidCoords } from '@/lib/geo';
 import { field, getDictionary, type Locale } from '@/lib/i18n';
 import { withPreview } from '@/lib/preview';
@@ -13,6 +14,7 @@ import { focusSpotCard } from '@/lib/spot-focus';
 import { useMediaQuery } from '@/lib/use-media-query';
 import BookmarkButton from './BookmarkButton';
 import CourseFormatBadge from './CourseFormatBadge';
+import DataTierBadge from './DataTierBadge';
 import ThemeCover from './ThemeCover';
 import WalkBody from './WalkBody';
 import WalkMap, { type MapPoint } from './WalkMap';
@@ -91,7 +93,14 @@ export default function WalkDetail({ walk, lang, preview }: WalkDetailProps) {
     <div className="relative h-[calc(100dvh-3.5rem)] overflow-hidden lg:grid lg:grid-cols-[420px_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
       {/* 지도: 모바일은 전체 화면 배경, 데스크톱은 오른쪽 칸 */}
       <div className="absolute inset-0 lg:relative lg:inset-auto lg:col-start-2 lg:row-start-1">
-        <WalkMap points={mapPoints} lang={lang} fill reserveSheet onSelectSpot={handleSelectSpot} />
+        <WalkMap
+          points={mapPoints}
+          lang={lang}
+          fill
+          reserveSheet
+          onSelectSpot={handleSelectSpot}
+          connectLine={hasRoute(walk.course_format)}
+        />
       </div>
 
       {/* 데스크톱 타임라인 패널 (모바일에서는 시트가 대신하므로 렌더링하지 않음) */}
@@ -113,6 +122,7 @@ export default function WalkDetail({ walk, lang, preview }: WalkDetailProps) {
               </Link>
               <div className="mt-8 flex flex-wrap items-center gap-1.5">
                 <CourseFormatBadge format={walk.course_format} lang={lang} />
+                <DataTierBadge tier={walk.data_tier} lang={lang} />
                 {!walk.is_published ? (
                   <span className="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-800">
                     {t.draftBadge}

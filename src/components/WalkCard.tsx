@@ -4,15 +4,16 @@ import { Clock, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { field, formatDuration, getDictionary, type Locale } from '@/lib/i18n';
 import { withPreview } from '@/lib/preview';
-import type { WalkWithRelations } from '@/lib/schema';
+import type { WalkListItem } from '@/lib/walk-list';
 import { getVerificationLevel } from '@/lib/walk-meta';
 import BookmarkButton from './BookmarkButton';
 import CourseFormatBadge from './CourseFormatBadge';
+import DataTierBadge from './DataTierBadge';
 import ThemeCover from './ThemeCover';
 import VerificationBadge from './VerificationBadge';
 
 interface WalkCardProps {
-  walk: WalkWithRelations;
+  walk: WalkListItem;
   lang: Locale;
   /** 미리보기 모드이면 상세 링크에도 ?preview=true 를 유지합니다 */
   preview?: boolean;
@@ -41,6 +42,7 @@ export default function WalkCard({ walk, lang, preview = false }: WalkCardProps)
         >
           <div className="flex flex-wrap items-center gap-1.5 pr-12">
             <CourseFormatBadge format={walk.course_format} lang={lang} />
+            <DataTierBadge tier={walk.data_tier} lang={lang} />
             {walk.is_trending ? (
               <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-slate-900">
                 {t.trendingBadge}
@@ -75,7 +77,7 @@ export default function WalkCard({ walk, lang, preview = false }: WalkCardProps)
               <MapPin size={14} aria-hidden="true" />
               {walk.spots.length} {t.spotsCount}
             </span>
-            <VerificationBadge level={level} lang={lang} />
+            {walk.data_tier === 'CURATED' ? <VerificationBadge level={level} lang={lang} /> : null}
           </p>
         </div>
       </Link>

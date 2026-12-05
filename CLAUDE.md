@@ -22,6 +22,17 @@ K-영화·드라마 촬영지 및 배경지 **도보 코스 안내 PWA**. 한/�
 | 어드민 | `app/admin/`, `app/api/admin/**`, `components/admin/**`, `lib/admin-*.ts`, `lib/supabase-admin.ts` | `ADMIN_PASSWORD` + HTTP-only 쿠키, service_role 은 서버에서만 |
 | 스팟 감시 배치 | `scripts/monitor-spots.ts`, `.github/workflows/monthly-spot-monitor.yml` | 매월 1일 09:00 KST, 의심 스팟이면 GitHub Issue 생성 |
 
+## v4.1 대량 데이터 구조
+
+- `course_format = 'SPOT_COLLECTION'`: 핀만 표시, Polyline·번호 연결선 없음 (`lib/course-format.ts` 의 `hasRoute()`). 소요시간·거리 추정 대상 아님.
+- `walks.data_tier`: `'CURATED'`(기본, 검수) | `'PUBLIC_DATA'`(공공데이터 자동 생성). JSON 에 필드가 없으면 CURATED 로 취급(`?? 'CURATED'`). PUBLIC_DATA 는 `scene_verified=false`, scene/photo_tip=`TODO_VERIFY`, `DataTierBadge` 표시.
+- 목록 계열(홈·검색·저장)은 `WalkListItem`(`lib/walk-list.ts`, 스팟은 id/type/검수/이름만)만 클라이언트로 넘긴다. 전체 `WalkWithRelations` 를 목록에 넘기지 말 것.
+- `lib/data.ts`: 로컬 JSON 파싱은 모듈 단위로 메모, Supabase 는 200개씩 페이지 로드, `getWalkBySlug` 는 단건 조회 후 로컬 폴백.
+- 병합 정책(`scripts/lib/merge-data.ts`): CURATED 는 덮어쓰지 않음, PUBLIC_DATA 는 CURATED 가 오면 승격 교체, 스팟 id 전역 유일. 모든 쓰기는 `.tmp` → rename + `.bak`.
+- 공공데이터 id 는 UUID v5(고정 네임스페이스)로 결정적이라 재실행해도 중복되지 않는다.
+- `walks/[slug]/opengraph-image.tsx` 는 큰 JSON 때문에 Node 런타임. Edge 로 되돌리지 말 것.
+- `generate-seed.mjs`: INSERT 300행씩 분할, 스팟 1000개 초과 시 `supabase/seed-spots/` 로 파일 분할.
+
 ## 기술 스택
 
 Next.js 15 (App Router, TypeScript strict) · React 19 · Tailwind CSS 3 · Zod · 카카오맵 JS SDK(`NEXT_PUBLIC_KAKAO_MAP_APP_KEY`, 키가 없으면 안내 UI) · `@supabase/supabase-js`
@@ -129,5 +140,7 @@ npm run validate:data  # data/initial-walks.json 검증
 npm run enrich:geo     # 카카오 로컬 API 로 빈 좌표·소요시간 채우기 (KAKAO_REST_API_KEY 필요, --dry-run 지원)
 npm run generate:seed  # supabase/seed.sql 재생성
 npm run extract        # scripts/raw-input.txt → scripts/output/*.draft.json, *.review.md
+npm run import:kcisa  # data/raw/kcisa-locations.csv → SPOT_COLLECTION + PUBLIC_DATA 병합 (--dry-run, --map, --media, --source-url)
+npm run merge:batches  # data/batches/*.json → initial-walks.json 병합 (--dry-run, --skip-invalid, --replace-public)
 npm run monitor:spots  # 폐업·상호 변경 의심 스팟 점검 → monitor-report.md (KAKAO_REST_API_KEY 필요, --all / --no-webhook / --out)
 ```

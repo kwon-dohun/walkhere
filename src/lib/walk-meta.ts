@@ -1,5 +1,5 @@
 import { field, type Locale } from './i18n';
-import type { WalkWithRelations } from './schema';
+import type { Spot, WalkWithRelations } from './schema';
 
 export type VerificationLevel = 'verified' | 'partial' | 'unverified';
 
@@ -8,7 +8,7 @@ export type VerificationLevel = 'verified' | 'partial' | 'unverified';
  * 주변 명소(LANDMARK)는 촬영지 주장이 아니므로 판정에서 제외합니다.
  * 판정 대상 스팟이 하나도 없으면 'unverified' 로 둡니다.
  */
-export function getVerificationLevel(walk: Pick<WalkWithRelations, 'spots'>): VerificationLevel {
+export function getVerificationLevel(walk: { spots: Array<Pick<Spot, 'spot_type' | 'scene_verified'>> }): VerificationLevel {
   const targets = walk.spots.filter((spot) => spot.spot_type !== 'LANDMARK');
   if (targets.length === 0) return 'unverified';
   const verified = targets.filter((spot) => spot.scene_verified).length;

@@ -1,8 +1,10 @@
-# SETUP_GUIDE — ZIP 을 푼 뒤 해야 할 일 (v4)
+# SETUP_GUIDE — ZIP 을 푼 뒤 해야 할 일 (v4.1)
 
 > 소요시간: 로컬 실행 5분 / Supabase 연결 10분 / 배포 10분 / 어드민·자동 감시 설정 15분
 >
 > v4 에서 늘어난 것: **4개 국어(한·영·일·번체)**, **포토카드**, **‘내 주변 성지’ 지도 탭**, **`/admin`**, **월 1회 스팟 감시(GitHub Actions)**. 자세한 설정은 7·8번을 보세요.
+>
+> v4.1 에서 늘어난 것: **촬영지 모음(`SPOT_COLLECTION`)**, **데이터 등급(`data_tier`)**, **공공데이터 CSV 일괄 적재**, **배치 JSON 병합**, 홈 '더 보기'. 대량 적재 방법은 9번을 보세요.
 
 ## ✅ 배포 전 최종 체크리스트 (5줄)
 
@@ -252,6 +254,51 @@ npm run monitor:spots -- --no-webhook # 알림 없이 리포트만
 4. 참고: 저장소에 60일 동안 활동이 없으면 GitHub 가 예약 실행을 멈출 수 있습니다. `package-lock.json` 을 커밋했다면 워크플로우의 `npm install` 을 `npm ci` 로 바꾸세요.
 
 ---
+
+## 9. (v4.1) 수백 개 작품·수천 개 스팟 일괄 적재
+
+### 9-0. 기존 DB 가 있다면 먼저
+`supabase/migrations/001_init.sql` 을 SQL Editor 에서 **다시 한 번 Run** 하세요. 여러 번 실행해도 안전하며, `walks.data_tier` 컬럼과 `SPOT_COLLECTION` 형식 허용이 추가됩니다. (처음 설치라면 2번 절차 그대로면 됩니다.)
+
+### 9-1. 공공데이터 CSV → 촬영지 모음 코스
+1. 공공데이터포털(data.go.kr)에서 한국문화정보원 영상 촬영지 CSV 를 직접 내려받아 `data/raw/kcisa-locations.csv` 로 저장합니다. (git 에는 올라가지 않습니다)
+2. 먼저 미리보기: `npm run import:kcisa -- --dry-run`
+3. 문제가 없으면: `npm run import:kcisa`
+
+- 인코딩은 UTF-8 / EUC-KR(CP949)을 자동 감지합니다. 구분자도 자동 감지합니다.
+- 장르가 드라마·영화인 행만 가져오고, 작품마다 `SPOT_COLLECTION` + `PUBLIC_DATA` + `is_published: true` 코스 1개로 묶입니다.
+- 컬럼 이름을 못 찾으면 어떤 헤더가 있는지 알려 줍니다. 그때는 `--map title=작품명,place=촬영지명,genre=콘텐츠유형` 처럼 직접 지정하세요. (키: title place genre roadAddress lotAddress lat lng year titleEn placeEn)
+- 장르 컬럼이 아예 없는 파일은 `--media drama` 또는 `--media movie` 를 붙입니다.
+- 출처를 남기려면 `--source-url https://www.data.go.kr/...` 를 붙이세요. 모든 스팟 `source_urls` 에 들어갑니다.
+- **기존 `CURATED` 코스는 절대 덮어쓰지 않습니다.** 같은 작품에 검수 코스가 있으면 모음 코스를 만들지 않고 건너뜁니다. (`--include-curated-works` 로 해제)
+- 다시 실행해도 같은 작품은 같은 id 로 교체되므로 중복이 쌓이지 않습니다. 저장 전 `data/initial-walks.json.bak` 백업이 남습니다.
+- 좌표가 없는 스팟은 `npm run enrich:geo -- --include-public` 으로 채울 수 있습니다. (카카오 키 필요, 오매칭이 있을 수 있어 현장 확인 전에는 미검증 값입니다.)
+
+### 9-2. 직접 만든 배치 JSON 병합
+`data/batches/` 에 `initial-walks.json` 과 **같은 형식**(`{ "works": [...], "walks": [...] }`)의 파일을 여러 개 넣고:
+
+```bash
+npm run merge:batches -- --dry-run   # 미리보기
+npm run merge:batches
+```
+
+- 파일 이름 순서대로 병합합니다. `_` 나 `.` 으로 시작하는 파일은 무시합니다.
+- 형식이 틀린 파일이 하나라도 있으면 **아무것도 저장하지 않습니다.** 틀린 파일만 건너뛰려면 `--skip-invalid`.
+- 같은 id/slug 의 `CURATED` 코스는 덮어쓰지 않습니다. `PUBLIC_DATA` 코스는 들어오는 쪽이 `CURATED` 일 때만 교체(승격)되고, `PUBLIC_DATA` 로 다시 교체하려면 `--replace-public`.
+- 스팟 id 가 다른 코스와 겹치면 그 스팟만 건너뛰고, 순서(`order_index`) 중복은 자동으로 다시 매깁니다.
+
+### 9-3. 검증 → seed → DB
+```bash
+npm run validate:data
+npm run generate:seed
+```
+스팟이 1000개를 넘으면 `supabase/seed-spots/seed-spots-001.sql, 002 …` 로 나뉩니다. SQL Editor 에서 **`seed.sql` → `seed-spots-001.sql` → `002` …** 순서로 하나씩 Run 하세요. (한 번에 붙여넣기엔 너무 큽니다.)
+
+### 9-4. 알아둘 점
+- `PUBLIC_DATA` 코스는 화면에 "공공데이터 기반 · 현장 미검수" 배지가 붙고, 장면·촬영 팁은 `TODO_VERIFY` 라서 숨겨집니다. 내용이 얇은 자동 생성 페이지이므로 **검색 색인(sitemap) 노출 여부는 운영자가 판단**하세요.
+- 홈은 20개씩 '더 보기', 지도 탭은 클러스터링을 유지한 채 필터 기준으로 마커를 갱신합니다. 목록 페이지에는 스팟 상세를 제외한 가벼운 데이터만 전달됩니다.
+- `monitor:spots` 와 `enrich:geo` 는 기본으로 `PUBLIC_DATA` 를 건너뜁니다. 필요하면 `--include-public`.
+- 검수한 코스를 `CURATED` 로 올리려면 배치 JSON 에 `data_tier: "CURATED"` 로 넣어 병합(승격)하세요. 공개 `CURATED` 는 ja/zh-tw 번역과 `source_urls` 가 필요합니다.
 
 ## 문제 해결
 

@@ -28,6 +28,11 @@ interface WalkMapProps {
   fill?: boolean;
   /** true 면 모바일에서 아래쪽 바텀시트(첫 스냅 높이)에 가려지지 않도록 지도 영역에 여백을 둡니다 */
   reserveSheet?: boolean;
+  /**
+   * 스팟을 순서대로 잇는 선(Polyline)을 그릴지 여부. 기본 true.
+   * 촬영지 모음(SPOT_COLLECTION)처럼 동선이 없는 코스는 false 로 두어 핀만 표시합니다.
+   */
+  connectLine?: boolean;
 }
 
 interface FallbackProps {
@@ -57,11 +62,18 @@ type MapStatus = 'loading' | 'ready' | 'error';
 
 /**
  * 카카오맵 JS SDK 지도.
- * - 번호가 적힌 커스텀 오버레이 핀, 순서대로 이어지는 Polyline, LatLngBounds 자동 줌
+ * - 번호가 적힌 커스텀 오버레이 핀, (connectLine 일 때만) 순서대로 이어지는 Polyline, LatLngBounds 자동 줌
  * - 핀 클릭: 말풍선(InfoWindow) 표시 + 해당 스팟 카드 강조
  * - 앱 키가 없거나 좌표가 0개이면 에러 없이 안내 UI 를 보여줍니다.
  */
-export default function WalkMap({ points, lang, onSelectSpot, fill = false, reserveSheet = false }: WalkMapProps) {
+export default function WalkMap({
+  points,
+  lang,
+  onSelectSpot,
+  fill = false,
+  reserveSheet = false,
+  connectLine = true,
+}: WalkMapProps) {
   const t = getDictionary(lang);
   const containerRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<MapStatus>('loading');
@@ -149,16 +161,19 @@ export default function WalkMap({ points, lang, onSelectSpot, fill = false, rese
         });
 
         if (positions.length > 1) {
-          const line = new maps.Polyline({
-            path: positions,
-            strokeWeight: 4,
-            strokeColor: '#0f766e',
-            strokeOpacity: 0.85,
-            strokeStyle: 'solid',
-            zIndex: 1,
-          });
-          line.setMap(map);
-          cleanups.push(() => line.setMap(null));
+          // 동선이 있는 코스만 핀을 순서대로 이어 줍니다. 촬영지 모음은 핀만 보여줍니다.
+          if (connectLine) {
+            const line = new maps.Polyline({
+              path: positions,
+              strokeWeight: 4,
+              strokeColor: '#0f766e',
+              strokeOpacity: 0.85,
+              strokeStyle: 'solid',
+              zIndex: 1,
+            });
+            line.setMap(map);
+            cleanups.push(() => line.setMap(null));
+          }
           // 모바일 코스 상세: 첫 스냅(35%)의 바텀시트가 가리는 만큼 아래쪽 여백을 더 둡니다.
           const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
           const bottom =
@@ -191,7 +206,7 @@ export default function WalkMap({ points, lang, onSelectSpot, fill = false, rese
     };
     // points 는 pointsKey 로 비교합니다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pointsKey, unavailable, fill, reserveSheet]);
+  }, [pointsKey, unavailable, fill, reserveSheet, connectLine]);
 
   if (unavailable === 'nokey') {
     return <MapFallback title={t.mapNoKeyTitle} body={t.mapNoKeyBody} fill={fill} />;

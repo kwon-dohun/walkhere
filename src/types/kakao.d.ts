@@ -149,7 +149,10 @@ declare namespace kakao.maps {
   /** libraries=clusterer 로 SDK 를 불러왔을 때만 사용할 수 있습니다. */
   class MarkerClusterer {
     constructor(options: MarkerClustererOptions);
-    addMarkers(markers: Marker[], redraw?: boolean): void;
+    /** nodraw=true 이면 추가한 뒤 바로 다시 그리지 않습니다 (여러 번 추가·삭제한 다음 redraw() 를 한 번만 호출) */
+    addMarkers(markers: Marker[], nodraw?: boolean): void;
+    /** 지정한 마커만 클러스터에서 뺍니다 (필터가 바뀔 때 바뀐 마커만 갱신하려고 사용). nodraw 의미는 addMarkers 와 같습니다 */
+    removeMarkers(markers: Marker[], nodraw?: boolean): void;
     clear(): void;
     redraw(): void;
     setMap(map: Map | null): void;

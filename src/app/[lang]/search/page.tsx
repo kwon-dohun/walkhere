@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import PageContainer from '@/components/PageContainer';
 import SearchView from '@/components/SearchView';
 import { getWalks } from '@/lib/data';
+import { toListItem } from '@/lib/walk-list';
 import { getDictionary, isLocale, languageAlternates } from '@/lib/i18n';
 import { isPreviewParam } from '@/lib/preview';
 
@@ -47,7 +48,7 @@ export default async function SearchPage({
 
   return (
     <PageContainer>
-      <SearchView walks={walks} lang={lang} preview={preview} />
+      <SearchView walks={walks.map(toListItem)} lang={lang} preview={preview} />
     </PageContainer>
   );
 }

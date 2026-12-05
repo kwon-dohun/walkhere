@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import PageContainer from '@/components/PageContainer';
 import SavedView from '@/components/SavedView';
 import { getWalks } from '@/lib/data';
+import { toListItem } from '@/lib/walk-list';
 import { getDictionary, isLocale } from '@/lib/i18n';
 import { isPreviewParam } from '@/lib/preview';
 
@@ -40,7 +41,7 @@ export default async function SavedPage({
     <PageContainer>
       <h1 className="text-3xl font-black tracking-tight">{t.savedTitle}</h1>
       <p className="mb-5 mt-1 text-sm text-slate-500">{t.savedSub}</p>
-      <SavedView walks={walks} lang={lang} preview={preview} />
+      <SavedView walks={walks.map(toListItem)} lang={lang} preview={preview} />
     </PageContainer>
   );
 }

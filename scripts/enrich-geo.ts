@@ -4,6 +4,7 @@
  * 실행:
  *   npm run enrich:geo               # data/initial-walks.json 을 갱신
  *   npm run enrich:geo -- --dry-run  # 파일을 저장하지 않고 결과만 출력
+ *   npm run enrich:geo -- --include-public  # 공공데이터(PUBLIC_DATA) 촬영지 모음의 스팟도 조회 (기본은 제외, 수천 곳이면 오래 걸림)
  *
  * 필요한 환경변수 (.env.local, NEXT_PUBLIC_ 접두사 없음 — 브라우저에 노출되면 안 되는 서버/CLI 전용 키):
  *   KAKAO_REST_API_KEY   카카오 디벨로퍼스 > 내 애플리케이션 > 앱 키 > "REST API 키"
@@ -30,6 +31,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { hasValidCoords } from '../src/lib/geo';
+import { regionFromAddress } from './lib/kcisa-core';
 import { LocalDataSchema, TODO_VERIFY, type CourseFormat, type LocalData } from '../src/lib/schema';
 
 type Walk = LocalData['walks'][number];
@@ -51,7 +53,8 @@ const REQUEST_TIMEOUT_MS = 10_000;
  * 직선거리는 실제 경로보다 짧으므로 DETOUR_FACTOR 를 곱해 보정합니다.
  */
 const DETOUR_FACTOR = 1.3;
-const DURATION_RULES: Record<CourseFormat, { speedKmh: number; dwellMin: number }> = {
+// 촬영지 모음(SPOT_COLLECTION)은 동선이 없어 소요시간을 계산하지 않으므로 규칙이 없습니다.
+const DURATION_RULES: Record<Exclude<CourseFormat, 'SPOT_COLLECTION'>, { speedKmh: number; dwellMin: number }> = {
   WALK: { speedKmh: 4, dwellMin: 20 }, // 도보 이동 + 스팟당 체류 20분
   TRANSIT_MINI: { speedKmh: 15, dwellMin: 25 }, // 대중교통(+도보) 이동 + 스팟당 체류 25분
   DRIVE_DAY_TRIP: { speedKmh: 40, dwellMin: 40 }, // 차량 이동 + 스팟당 체류 40분
@@ -270,6 +273,7 @@ interface DurationEstimate {
 
 /** 좌표가 있는 스팟들을 order_index 순으로 이은 직선거리 합 + 이동시간 + 스팟당 체류시간 */
 function estimateDuration(walk: Walk): DurationEstimate | null {
+  if (walk.course_format === 'SPOT_COLLECTION') return null;
   const ordered = [...walk.spots].sort((a, b) => a.order_index - b.order_index);
   const located = ordered.filter((spot) => hasValidCoords(spot));
   if (located.length < 2) return null;
@@ -294,7 +298,10 @@ function estimateDuration(walk: Walk): DurationEstimate | null {
 
 async function main(): Promise<void> {
   loadEnvFiles();
-  const dryRun = process.argv.slice(2).includes('--dry-run');
+  const args = process.argv.slice(2);
+  const dryRun = args.includes('--dry-run');
+  // PUBLIC_DATA(공공데이터 기반 촬영지 모음)는 스팟이 수천 곳일 수 있어 기본에서는 제외합니다. --include-public 으로 포함.
+  const includePublic = args.includes('--include-public');
 
   const apiKey = process.env.KAKAO_REST_API_KEY?.trim() ?? '';
   if (apiKey === '') {
@@ -323,12 +330,22 @@ async function main(): Promise<void> {
   const filled: string[] = [];
   const failed: string[] = [];
   let targetCount = 0;
+  let skippedPublicSpots = 0;
 
   for (const walk of data.walks) {
-    const tokens = regionTokens(walk.region_ko);
+    const isPublic = walk.data_tier === 'PUBLIC_DATA';
+    if (isPublic && !includePublic) {
+      skippedPublicSpots += walk.spots.filter((spot) => spot.lat === null || spot.lng === null).length;
+      continue;
+    }
+    const walkTokens = regionTokens(walk.region_ko);
     for (const spot of walk.spots) {
       if (spot.lat !== null && spot.lng !== null) continue;
       targetCount += 1;
+      // 공공데이터 모음은 코스가 여러 지역에 걸칠 수 있으므로, 스팟 자신의 주소에서 시·도를 읽어 지역 검사에 씁니다.
+      // (시·도를 알 수 없으면 지역 검사를 하지 않고 이름 일치로만 판단)
+      const spotRegion = isPublic ? regionFromAddress(spot.address_ko) : null;
+      const tokens = isPublic ? (spotRegion ? [spotRegion.ko] : []) : walkTokens;
       const label = `${walk.slug} #${spot.order_index} ${spot.name_ko}`;
 
       const result = await geocodeSpot(spot, tokens, apiKey);
@@ -348,6 +365,7 @@ async function main(): Promise<void> {
   const durationSkipped: string[] = [];
   for (const walk of data.walks) {
     if (walk.duration_min !== null) continue;
+    if (walk.course_format === 'SPOT_COLLECTION') continue; // 동선이 없는 모음은 소요시간을 계산하지 않음
     const estimate = estimateDuration(walk);
     if (estimate === null) {
       durationSkipped.push(`${walk.slug}: 좌표가 있는 스팟이 2곳 미만`);
@@ -365,6 +383,9 @@ async function main(): Promise<void> {
 
   /* ---- 결과 출력 ---- */
   console.log(`좌표 조회 대상 ${targetCount}곳 / 성공 ${filled.length} / 실패 ${failed.length}`);
+  if (skippedPublicSpots > 0) {
+    console.log(`공공데이터(PUBLIC_DATA) 코스의 좌표 없는 스팟 ${skippedPublicSpots}곳은 건너뛰었습니다 (포함하려면 --include-public).`);
+  }
   if (filled.length > 0) {
     console.log('\n[채운 좌표] 지도에서 핀 위치를 꼭 눈으로 확인하세요:');
     filled.forEach((line) => console.log(`  + ${line}`));

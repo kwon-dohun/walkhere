@@ -5,6 +5,7 @@ import {
   LocalDataSchema,
   WalkRowSchema,
   WorkSchema,
+  type LocalData,
   type WalkWithRelations,
   type Work,
   type WalkRow,
@@ -17,6 +18,9 @@ export interface WalksResult {
   walks: WalkWithRelations[];
   source: DataSource;
 }
+
+/** Supabase 에서 코스를 한 번에 가져올 개수 (PostgREST 기본 최대 행 수 1000 을 넘지 않도록 나눠서 읽습니다) */
+const SUPABASE_PAGE_SIZE = 200;
 
 /** 스팟을 order_index 순으로 정렬하고 work 를 붙입니다. 연결되는 work 가 없는 walk 는 제외. */
 function attachRelations(walks: WalkRow[], works: Work[]): WalkWithRelations[] {
@@ -37,35 +41,57 @@ function attachRelations(walks: WalkRow[], works: Work[]): WalkWithRelations[] {
   return result;
 }
 
+/**
+ * 로컬 JSON 파싱 결과. 코스가 수백 개로 늘어나면 JSON 검증 비용이 커지므로
+ * 서버 프로세스 안에서 한 번만 파싱하고 재사용합니다. (JSON 은 빌드/배포 시점에 고정됩니다)
+ */
+let localDataCache: LocalData | null = null;
+
+function parseLocalData(): LocalData {
+  if (localDataCache === null) {
+    localDataCache = LocalDataSchema.parse(rawLocalData);
+  }
+  return localDataCache;
+}
+
 /** 로컬 JSON. includeDrafts=false 이면 is_published=true 인 코스만 반환합니다. */
 function loadLocal(includeDrafts: boolean): WalkWithRelations[] {
-  const parsed = LocalDataSchema.parse(rawLocalData);
+  const parsed = parseLocalData();
   return attachRelations(
     includeDrafts ? parsed.walks : parsed.walks.filter((w) => w.is_published),
     parsed.works,
   );
 }
 
-/** 공개된 코스만 Supabase 에서 읽습니다. (RLS 도 is_published=true 만 허용하고, 여기서도 한 번 더 걸러냅니다) */
+/**
+ * 공개된 코스만 Supabase 에서 읽습니다. (RLS 도 is_published=true 만 허용하고, 여기서도 한 번 더 걸러냅니다)
+ * 코스가 많아도 잘리지 않도록 SUPABASE_PAGE_SIZE 개씩 나눠서 끝까지 읽습니다.
+ */
 async function loadPublishedFromSupabase(): Promise<WalkWithRelations[] | null> {
   const client = getSupabaseClient();
   if (!client) return null;
 
   try {
-    const [worksRes, walksRes] = await Promise.all([
-      client.from('works').select('*'),
-      client
+    const worksRes = await client.from('works').select('*').order('created_at', { ascending: true }).order('id');
+    if (worksRes.error) throw worksRes.error;
+    const works = z.array(WorkSchema).parse(worksRes.data ?? []);
+
+    const walks: WalkRow[] = [];
+    for (let from = 0; ; from += SUPABASE_PAGE_SIZE) {
+      const walksRes = await client
         .from('walks')
         .select('*, spots(*)')
         .eq('is_published', true)
-        .order('created_at', { ascending: true }),
-    ]);
+        .order('created_at', { ascending: true })
+        .order('id')
+        .range(from, from + SUPABASE_PAGE_SIZE - 1);
+      if (walksRes.error) throw walksRes.error;
 
-    if (worksRes.error) throw worksRes.error;
-    if (walksRes.error) throw walksRes.error;
+      const page = z.array(WalkRowSchema).parse(walksRes.data ?? []);
+      walks.push(...page.filter((w) => w.is_published));
+      if ((walksRes.data ?? []).length < SUPABASE_PAGE_SIZE) break;
+    }
 
-    const works = z.array(WorkSchema).parse(worksRes.data ?? []);
-    const walks = z.array(WalkRowSchema).parse(walksRes.data ?? []).filter((w) => w.is_published);
     const merged = attachRelations(walks, works);
 
     if (merged.length === 0) {
@@ -75,6 +101,40 @@ async function loadPublishedFromSupabase(): Promise<WalkWithRelations[] | null> 
     return merged;
   } catch (error) {
     console.warn('[WalkHere] Supabase 조회에 실패해 로컬 데이터로 대체합니다.', error);
+    return null;
+  }
+}
+
+/**
+ * slug 로 코스 하나만 Supabase 에서 읽습니다. (코스 상세 한 페이지를 위해 전체 코스를 읽지 않도록)
+ * - 반환값 WalkWithRelations : 찾음
+ * - 반환값 null              : Supabase 를 쓸 수 없거나 조회 실패, 또는 해당 slug 의 공개 코스가 없음 -> 호출한 쪽이 로컬로 대체
+ */
+async function loadPublishedWalkFromSupabase(slug: string): Promise<WalkWithRelations | null> {
+  const client = getSupabaseClient();
+  if (!client) return null;
+
+  try {
+    const walkRes = await client
+      .from('walks')
+      .select('*, spots(*)')
+      .eq('slug', slug)
+      .eq('is_published', true)
+      .maybeSingle();
+    if (walkRes.error) throw walkRes.error;
+    if (!walkRes.data) return null;
+
+    const walk = WalkRowSchema.parse(walkRes.data);
+    if (!walk.is_published) return null;
+
+    const workRes = await client.from('works').select('*').eq('id', walk.work_id).maybeSingle();
+    if (workRes.error) throw workRes.error;
+    if (!workRes.data) return null;
+
+    const [attached] = attachRelations([walk], [WorkSchema.parse(workRes.data)]);
+    return attached ?? null;
+  } catch (error) {
+    console.warn('[WalkHere] Supabase 에서 코스 하나를 읽지 못해 로컬 데이터로 대체합니다.', error);
     return null;
   }
 }
@@ -98,7 +158,15 @@ export const getWalks = cache(async (includeDrafts: boolean): Promise<WalksResul
   return { walks: loadLocal(false), source: 'local' };
 });
 
-export async function getWalkBySlug(slug: string, includeDrafts: boolean): Promise<WalkWithRelations | null> {
-  const { walks } = await getWalks(includeDrafts);
-  return walks.find((w) => w.slug === slug) ?? null;
-}
+/**
+ * slug 로 코스 한 개. 코스가 수백 개여도 상세 페이지가 전체 목록을 읽지 않도록,
+ * 공개 코스는 먼저 Supabase 에서 그 코스만 조회하고 없으면 로컬 데이터에서 찾습니다.
+ */
+export const getWalkBySlug = cache(async (slug: string, includeDrafts: boolean): Promise<WalkWithRelations | null> => {
+  if (!includeDrafts) {
+    const remote = await loadPublishedWalkFromSupabase(slug);
+    if (remote) return remote;
+  }
+  const local = loadLocal(includeDrafts);
+  return local.find((w) => w.slug === slug) ?? null;
+});

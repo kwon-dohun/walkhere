@@ -27,8 +27,10 @@ create table if not exists public.works (
 );
 
 -- 코스
---   course_format : WALK(도보) / TRANSIT_MINI(지하철+도보) / DRIVE_DAY_TRIP(차량 당일치기)
+--   course_format : WALK(도보) / TRANSIT_MINI(지하철+도보) / DRIVE_DAY_TRIP(차량 당일치기) / SPOT_COLLECTION(촬영지 모음, 핀만 표시)
+--   data_tier     : CURATED(사람이 검수, 기본값) / PUBLIC_DATA(공공데이터 기반 자동 생성, 현장 미검수)
 --   is_published  : 검수 완료된 코스만 true. 기본값 false (공개 전 반드시 사람이 검수)
+--                   단, PUBLIC_DATA 코스는 "현장 미검수" 배지를 달고 공개합니다.
 create table if not exists public.walks (
   id                uuid primary key default gen_random_uuid(),
   slug              text not null unique,
@@ -52,11 +54,14 @@ create table if not exists public.walks (
   transport_note_ko text,
   transport_note_en text,
   course_format     text not null default 'WALK',
+  data_tier         text not null default 'CURATED',
   is_trending       boolean not null default false,
   is_published      boolean not null default false,
   created_at        timestamptz not null default now(),
   constraint walks_course_format_check
-    check (course_format in ('WALK', 'TRANSIT_MINI', 'DRIVE_DAY_TRIP'))
+    check (course_format in ('WALK', 'TRANSIT_MINI', 'DRIVE_DAY_TRIP', 'SPOT_COLLECTION')),
+  constraint walks_data_tier_check
+    check (data_tier in ('CURATED', 'PUBLIC_DATA'))
 );
 
 -- 스팟 (코스 내 장소)
@@ -136,6 +141,7 @@ create index if not exists idx_walks_work_id        on public.walks (work_id);
 create index if not exists idx_walks_region_key     on public.walks (region_key);
 create index if not exists idx_walks_published      on public.walks (is_published);
 create index if not exists idx_walks_trending       on public.walks (is_trending) where is_trending = true;
+-- (data_tier 인덱스는 컬럼이 확실히 있는 4번 섹션에서 만듭니다)
 create index if not exists idx_spots_walk_order     on public.spots (walk_id, order_index);
 create index if not exists idx_spots_type           on public.spots (spot_type);
 create index if not exists idx_spot_reports_spot_id on public.spot_reports (spot_id);
@@ -235,9 +241,17 @@ alter table public.walk_requests add constraint walk_requests_lang_check
 alter table public.walks add column if not exists course_format text not null default 'WALK';
 alter table public.walks alter column is_published set default false;
 
+-- v4.1: SPOT_COLLECTION(촬영지 모음) 형식을 허용하도록 제약 조건 교체
 alter table public.walks drop constraint if exists walks_course_format_check;
 alter table public.walks add constraint walks_course_format_check
-  check (course_format in ('WALK', 'TRANSIT_MINI', 'DRIVE_DAY_TRIP'));
+  check (course_format in ('WALK', 'TRANSIT_MINI', 'DRIVE_DAY_TRIP', 'SPOT_COLLECTION'));
+
+-- v4.1: 데이터 등급. 기존 행은 모두 CURATED(사람이 검수한 코스)로 채워집니다.
+alter table public.walks add column if not exists data_tier text not null default 'CURATED';
+alter table public.walks drop constraint if exists walks_data_tier_check;
+alter table public.walks add constraint walks_data_tier_check
+  check (data_tier in ('CURATED', 'PUBLIC_DATA'));
+create index if not exists idx_walks_data_tier on public.walks (data_tier);
 
 alter table public.spots add column if not exists closed_days   text[];
 alter table public.spots add column if not exists source_urls   text[] not null default '{}';

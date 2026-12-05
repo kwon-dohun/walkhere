@@ -102,3 +102,26 @@ npm run monitor:spots -- --no-webhook  # 알림 없이
 - 종료 코드: 0 = 점검 완료(의심이 있어도 0), 2 = 실행 불가(키 없음/키 오류/전부 실패)
 - 자동 실행: `.github/workflows/monthly-spot-monitor.yml` (SETUP_GUIDE 8번)
 - 카카오 장소 DB 에 원래 없는 곳(자연 지형, 사유지, 드라마 세트)은 항상 의심으로 나옵니다. "확인 후보"로 읽으세요.
+
+
+## 5. `import-kcisa.ts` — 공공데이터 CSV → 촬영지 모음 (v4.1)
+
+```bash
+npm run import:kcisa -- --dry-run
+npm run import:kcisa
+```
+
+옵션: `--input <경로>` `--data <경로>` `--dry-run` `--encoding utf-8|euc-kr` `--media drama|movie` `--map key=헤더,...` `--source-url <URL>` `--min-spots <n>` `--include-curated-works` `--no-backup` `--help`
+
+CSV 는 `data/raw/kcisa-locations.csv` (UTF-8/EUC-KR 자동 감지). 드라마·영화만 작품별로 묶어 `SPOT_COLLECTION` + `PUBLIC_DATA` 코스로 만들고 `data/initial-walks.json` 에 병합합니다. CURATED 코스는 덮어쓰지 않습니다. 좌표는 한국 범위 안의 값만 사용하고, 아니면 `null` 입니다.
+
+## 6. `merge-batches.ts` — 배치 JSON 병합 (v4.1)
+
+```bash
+npm run merge:batches -- --dry-run
+npm run merge:batches
+```
+
+옵션: `--dir <폴더>`(기본 `data/batches`) `--data <경로>` `--dry-run` `--replace-public` `--skip-invalid` `--no-backup`
+
+`_`·`.` 으로 시작하는 파일은 무시합니다. 형식 오류가 있으면 기본적으로 전체를 중단합니다.

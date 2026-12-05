@@ -1,8 +1,8 @@
 {
-  "name": "walkhere-v4",
-  "version": "4.0.0",
+  "name": "walkhere-v4.1",
+  "version": "4.1.0",
   "private": true,
-  "description": "WalkHere - K-영화·드라마 촬영지 및 배경지 도보 코스 안내 PWA (v4)",
+  "description": "WalkHere - K-영화·드라마 촬영지 및 배경지 도보 코스 안내 PWA (v4.1: 대량 데이터 대응)",
   "engines": {
     "node": ">=18.18.0"
   },
@@ -15,7 +15,9 @@
     "generate:seed": "node scripts/generate-seed.mjs",
     "extract": "tsx scripts/extract-walk.ts",
     "enrich:geo": "tsx scripts/enrich-geo.ts",
-    "monitor:spots": "tsx scripts/monitor-spots.ts"
+    "monitor:spots": "tsx scripts/monitor-spots.ts",
+    "import:kcisa": "tsx scripts/import-kcisa.ts",
+    "merge:batches": "tsx scripts/merge-batches.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.47.0",

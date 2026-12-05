@@ -6,6 +6,7 @@ import WalkExplorer from '@/components/WalkExplorer';
 import { getWalks } from '@/lib/data';
 import { getDictionary, isLocale, languageAlternates, ogAlternateLocales, ogLocale } from '@/lib/i18n';
 import { isPreviewParam } from '@/lib/preview';
+import { toListItem } from '@/lib/walk-list';
 
 // searchParams(?preview=true)를 읽기 때문에 이 페이지는 요청 시점에 렌더링됩니다.
 
@@ -56,7 +57,9 @@ export default async function HomePage({
   const t = getDictionary(lang);
   // 기본은 is_published=true 코스만. ?preview=true 일 때만 비공개 초안 포함.
   const { walks, source } = await getWalks(preview);
-  const trending = walks.filter((walk) => walk.is_trending);
+  // 코스가 많아져도 홈 페이로드가 커지지 않도록 목록 화면에는 스팟을 줄인 가벼운 형태만 보냅니다.
+  const items = walks.map(toListItem);
+  const trending = items.filter((walk) => walk.is_trending);
 
   return (
     <PageContainer>
@@ -69,7 +72,7 @@ export default async function HomePage({
       ) : null}
 
       <TrendingHero walks={trending} lang={lang} preview={preview} />
-      <WalkExplorer walks={walks} lang={lang} preview={preview} />
+      <WalkExplorer walks={items} lang={lang} preview={preview} />
 
       <p className="mt-8 text-xs text-slate-400">
         {source === 'supabase' ? t.dataSourceSupabase : t.dataSourceLocal}

@@ -95,6 +95,9 @@ export default function SpotCard({ spot, lang, regionHint, isLast, onShowDriver,
     lat: spot.lat,
     lng: spot.lng,
   });
+  // 공공데이터 기반 스팟은 장면 설명·사진 팁이 비어 있습니다(TODO_VERIFY). 빈 안내문을 보여주지 않고 숨깁니다.
+  const sceneText = field(lang, spot, 'scene');
+  const photoTipText = field(lang, spot, 'photo_tip');
   const hours = valueOrNeedVerify(t, spot.hours_info);
   const fee = valueOrNeedVerify(t, spot.admission_fee);
 
@@ -163,17 +166,21 @@ export default function SpotCard({ spot, lang, regionHint, isLast, onShowDriver,
           </p>
 
           <dl className="mt-3 space-y-2.5 text-sm">
-            <div>
-              <dt className="font-semibold text-slate-700">{t.scene}</dt>
-              <dd className="mt-0.5 leading-relaxed text-slate-600">{field(lang, spot, 'scene')}</dd>
-            </div>
-            <div>
-              <dt className="inline-flex items-center gap-1 font-semibold text-slate-700">
-                <Camera size={14} aria-hidden="true" />
-                {t.photoTip}
-              </dt>
-              <dd className="mt-0.5 leading-relaxed text-slate-600">{field(lang, spot, 'photo_tip')}</dd>
-            </div>
+            {isMissing(sceneText) ? null : (
+              <div>
+                <dt className="font-semibold text-slate-700">{t.scene}</dt>
+                <dd className="mt-0.5 leading-relaxed text-slate-600">{sceneText}</dd>
+              </div>
+            )}
+            {isMissing(photoTipText) ? null : (
+              <div>
+                <dt className="inline-flex items-center gap-1 font-semibold text-slate-700">
+                  <Camera size={14} aria-hidden="true" />
+                  {t.photoTip}
+                </dt>
+                <dd className="mt-0.5 leading-relaxed text-slate-600">{photoTipText}</dd>
+              </div>
+            )}
             <div>
               <dt className="inline-flex items-center gap-1 font-semibold text-slate-700">
                 <MapPin size={14} aria-hidden="true" />

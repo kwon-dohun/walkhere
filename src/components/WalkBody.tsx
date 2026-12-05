@@ -2,9 +2,11 @@
 
 import { AlertTriangle, ImagePlus } from 'lucide-react';
 import { useCallback, useState } from 'react';
+import { hasRoute } from '@/lib/course-format';
 import { field, fieldOrNull, formatDuration, getDictionary, type Dict, type Locale } from '@/lib/i18n';
 import type { Spot, WalkWithRelations } from '@/lib/schema';
 import CourseFormatBadge from './CourseFormatBadge';
+import DataTierBadge from './DataTierBadge';
 import PhotoCardModal from './PhotoCardModal';
 import SpotList from './SpotList';
 
@@ -37,6 +39,8 @@ export default function WalkBody({ walk, lang, closedTodayNames, showBadges = tr
   const transport = fieldOrNull(lang, walk, 'transport_note');
   // 주변 명소(LANDMARK)는 촬영지 주장이 아니므로 "장면 검수 전" 판정에서 제외합니다.
   const hasUnverified = walk.spots.some((spot) => spot.spot_type !== 'LANDMARK' && !spot.scene_verified);
+  const isPublicData = walk.data_tier === 'PUBLIC_DATA';
+  const routed = hasRoute(walk.course_format);
 
   const metaItems: { label: string; value: string }[] = [
     { label: t.region, value: field(lang, walk, 'region') },
@@ -73,11 +77,23 @@ export default function WalkBody({ walk, lang, closedTodayNames, showBadges = tr
       {showBadges ? (
         <div className="mb-3 flex flex-wrap items-center gap-1.5">
           <CourseFormatBadge format={walk.course_format} lang={lang} />
+          <DataTierBadge tier={walk.data_tier} lang={lang} />
           {!walk.is_published ? (
             <span className="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-800">{t.draftBadge}</span>
           ) : null}
         </div>
       ) : null}
+
+      {isPublicData ? (
+        <p
+          role="note"
+          className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900"
+        >
+          {t.dataTierPublicNotice}
+        </p>
+      ) : null}
+
+      {!routed ? <p className="mb-4 text-sm text-slate-600">{t.collectionHint}</p> : null}
 
       {!walk.is_published ? (
         <p className="mb-4 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-900">
@@ -96,7 +112,7 @@ export default function WalkBody({ walk, lang, closedTodayNames, showBadges = tr
         ))}
       </dl>
 
-      {hasUnverified ? (
+      {hasUnverified && !isPublicData ? (
         <p className="mt-4 rounded-2xl border border-yellow-300 bg-yellow-50 px-4 py-3 text-sm text-yellow-900">
           {t.draftNotice}
         </p>
@@ -104,9 +120,15 @@ export default function WalkBody({ walk, lang, closedTodayNames, showBadges = tr
 
       <section className="mt-6" aria-labelledby="timeline-title">
         <h2 id="timeline-title" className="text-lg font-extrabold tracking-tight">
-          {t.timelineTitle}
+          {routed ? t.timelineTitle : t.collectionListTitle}
         </h2>
-        <SpotList spots={walk.spots} lang={lang} regionHint={walk.region_ko} onPhotoCard={openSpotPhotoCard} />
+        <SpotList
+          spots={walk.spots}
+          lang={lang}
+          regionHint={walk.region_ko}
+          onPhotoCard={openSpotPhotoCard}
+          connected={routed}
+        />
       </section>
 
       {photoCard ? <PhotoCardModal lang={lang} walk={walk} initialSpot={photoCard.spot} onClose={closePhotoCard} /> : null}

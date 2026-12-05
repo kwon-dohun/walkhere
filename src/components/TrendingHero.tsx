@@ -6,12 +6,12 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { field, getDictionary, type Locale } from '@/lib/i18n';
 import { withPreview } from '@/lib/preview';
-import type { WalkWithRelations } from '@/lib/schema';
+import type { WalkListItem } from '@/lib/walk-list';
 import CourseFormatBadge from './CourseFormatBadge';
 import ThemeCover from './ThemeCover';
 
 interface TrendingHeroProps {
-  walks: WalkWithRelations[];
+  walks: WalkListItem[];
   lang: Locale;
   preview?: boolean;
 }
