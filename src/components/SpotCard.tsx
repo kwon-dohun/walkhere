@@ -265,18 +265,20 @@ export default function SpotCard({ spot, lang, regionHint, isLast, onShowDriver,
             </a>
           </div>
           <div className="mt-2 flex gap-2">
-            <button
-              type="button"
-              onClick={() => onShowDriver(spot)}
-              className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 text-sm font-bold text-white active:bg-slate-700"
-            >
-              <Car size={16} aria-hidden="true" />
-              {t.showDriver}
-            </button>
+            {lang !== 'ko' ? (
+              <button
+                type="button"
+                onClick={() => onShowDriver(spot)}
+                className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 text-sm font-bold text-white active:bg-slate-700"
+              >
+                <Car size={16} aria-hidden="true" />
+                {t.showDriver}
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={() => onReport(spot)}
-              className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-bold text-slate-700 active:bg-slate-100"
+              className={`${lang === 'ko' ? 'flex-1 ' : ''}flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-bold text-slate-700 active:bg-slate-100`}
             >
               <Flag size={14} aria-hidden="true" />
               {t.reportButton}
