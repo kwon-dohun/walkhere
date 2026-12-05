@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { OnboardingGate } from '@/components/Onboarding';
 import PageContainer from '@/components/PageContainer';
 import TrendingHero from '@/components/TrendingHero';
 import WalkExplorer from '@/components/WalkExplorer';
@@ -71,6 +72,7 @@ export default async function HomePage({
         </p>
       ) : null}
 
+      {preview ? null : <OnboardingGate walks={trending} lang={lang} />}
       <TrendingHero walks={trending} lang={lang} preview={preview} />
       <WalkExplorer walks={items} lang={lang} preview={preview} />
 
