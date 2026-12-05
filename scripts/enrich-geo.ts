@@ -155,10 +155,12 @@ function normalize(value: string): string {
 
 /** "전북 전주" -> ["전북", "전주"], "서울 구로·영등포" -> ["서울", "구로", "영등포"] */
 function regionTokens(regionKo: string): string[] {
+  // "전국 (제주·고창·광주)" 처럼 괄호 안에 여러 지역이 오면 괄호를 걷어내고, "전국"은 지역 조건이 아니므로 뺍니다.
   return regionKo
+    .replace(/[()]/g, ' ')
     .split(/[\s·,/]+/)
     .map((token) => token.trim())
-    .filter((token) => token.length >= 2);
+    .filter((token) => token.length >= 2 && token !== '전국');
 }
 
 function inRegion(addressName: string, tokens: string[]): boolean {
