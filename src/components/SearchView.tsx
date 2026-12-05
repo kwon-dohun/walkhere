@@ -15,6 +15,9 @@ interface SearchViewProps {
   preview?: boolean;
 }
 
+/** 처음 보여주는 카드 수, 그리고 [더 보기]를 누를 때마다 늘어나는 카드 수 (코스가 수백 개여도 HTML·DOM 이 커지지 않게) */
+const PAGE_SIZE = 20;
+
 /** Fuse 가 검색하는 한 코스 분량의 평탄화 문서 (한/영 작품명·코스명·지역·스팟명) */
 interface SearchDoc {
   walkId: string;
@@ -36,7 +39,7 @@ function toDoc(walk: WalkListItem): SearchDoc {
     walkTitles: nonEmpty([walk.title_ko, walk.title_en, walk.title_ja, walk.title_zh_tw]),
     regions: nonEmpty([walk.region_ko, walk.region_en, walk.region_ja, walk.region_zh_tw, walk.region_key]),
     spotNames: walk.spots.flatMap((spot) =>
-      nonEmpty([spot.name_ko, spot.name_en, spot.name_ja, spot.name_zh_tw]),
+      nonEmpty([spot.name_ko ?? null, spot.name_en ?? null, spot.name_ja ?? null, spot.name_zh_tw ?? null]),
     ),
   };
 }
@@ -45,6 +48,7 @@ function toDoc(walk: WalkListItem): SearchDoc {
 export default function SearchView({ walks, lang, preview = false }: SearchViewProps) {
   const t = getDictionary(lang);
   const [query, setQuery] = useState('');
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const [requestOpen, setRequestOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -74,6 +78,8 @@ export default function SearchView({ walks, lang, preview = false }: SearchViewP
       .filter((walk): walk is WalkListItem => walk !== undefined);
   }, [fuse, trimmed, walks]);
 
+  const visible = useMemo(() => results.slice(0, limit), [results, limit]);
+
   const closeRequest = useCallback(() => setRequestOpen(false), []);
   const dismissToast = useCallback(() => setToast(null), []);
   const handleRequestDone = useCallback((message: string) => {
@@ -93,7 +99,10 @@ export default function SearchView({ walks, lang, preview = false }: SearchViewP
           <input
             type="text"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setLimit(PAGE_SIZE);
+            }}
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
             enterKeyHint="search"
@@ -105,7 +114,10 @@ export default function SearchView({ walks, lang, preview = false }: SearchViewP
           {query !== '' ? (
             <button
               type="button"
-              onClick={() => setQuery('')}
+              onClick={() => {
+                setQuery('');
+                setLimit(PAGE_SIZE);
+              }}
               aria-label={t.searchClear}
               className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
@@ -138,13 +150,32 @@ export default function SearchView({ walks, lang, preview = false }: SearchViewP
           </button>
         </div>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((walk) => (
-            <li key={walk.id}>
-              <WalkCard walk={walk} lang={lang} preview={preview} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((walk) => (
+              <li key={walk.id}>
+                <WalkCard walk={walk} lang={lang} preview={preview} />
+              </li>
+            ))}
+          </ul>
+
+          {results.length > visible.length ? (
+            <div className="mt-6 flex flex-col items-center gap-2">
+              <p role="status" aria-live="polite" className="text-xs font-semibold text-slate-500">
+                {t.loadMoreStatus
+                  .replace('{shown}', String(visible.length))
+                  .replace('{total}', String(results.length))}
+              </p>
+              <button
+                type="button"
+                onClick={() => setLimit((current) => current + PAGE_SIZE)}
+                className="min-h-11 rounded-full border border-slate-300 bg-white px-6 text-sm font-bold text-slate-800 hover:border-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+              >
+                {t.loadMore}
+              </button>
+            </div>
+          ) : null}
+        </>
       )}
 
       {requestOpen ? (

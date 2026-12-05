@@ -48,7 +48,7 @@ export default async function SearchPage({
 
   return (
     <PageContainer>
-      <SearchView walks={walks.map(toListItem)} lang={lang} preview={preview} />
+      <SearchView walks={walks.map((walk) => toListItem(walk, true))} lang={lang} preview={preview} />
     </PageContainer>
   );
 }

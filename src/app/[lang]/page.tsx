@@ -58,7 +58,7 @@ export default async function HomePage({
   // 기본은 is_published=true 코스만. ?preview=true 일 때만 비공개 초안 포함.
   const { walks, source } = await getWalks(preview);
   // 코스가 많아져도 홈 페이로드가 커지지 않도록 목록 화면에는 스팟을 줄인 가벼운 형태만 보냅니다.
-  const items = walks.map(toListItem);
+  const items = walks.map((walk) => toListItem(walk));
   const trending = items.filter((walk) => walk.is_trending);
 
   return (

@@ -41,7 +41,7 @@ export default async function SavedPage({
     <PageContainer>
       <h1 className="text-3xl font-black tracking-tight">{t.savedTitle}</h1>
       <p className="mb-5 mt-1 text-sm text-slate-500">{t.savedSub}</p>
-      <SavedView walks={walks.map(toListItem)} lang={lang} preview={preview} />
+      <SavedView walks={walks.map((walk) => toListItem(walk))} lang={lang} preview={preview} />
     </PageContainer>
   );
 }

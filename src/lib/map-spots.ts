@@ -21,33 +21,71 @@ export interface MapSpot {
   publicData: boolean;
 }
 
+/** 코스 단위로 한 번만 보내는 값. 핀마다 반복해서 보내면 스팟 수천 개에서 페이지가 수 MB 가 됩니다. */
+export interface MapWalk {
+  slug: string;
+  workTitle: string;
+  courseFormat: CourseFormat;
+  color: string;
+  publicData: boolean;
+}
+
+/** 서버 -> 클라이언트로 보내는 압축 핀: [MapWalk 인덱스, 코스 안 순서, 이름, 위도, 경도, 휴무 요일] */
+export type MapPin = [number, number, string, number, number, DayCode[] | null];
+
+export interface MapData {
+  walks: MapWalk[];
+  pins: MapPin[];
+}
+
+/** 소수점 6자리(약 0.1m)까지만 보냅니다. 지도 핀에는 충분합니다. */
+const round6 = (n: number): number => Math.round(n * 1e6) / 1e6;
+
 /**
- * 코스 목록에서 "유효 좌표가 있는 스팟"만 골라 지도용 데이터로 바꿉니다.
+ * 코스 목록에서 "유효 좌표가 있는 스팟"만 골라 지도용 압축 데이터로 바꿉니다.
  * 좌표가 null 이거나 한국 범위를 벗어난 스팟은 제외합니다 (추측해서 채우지 않음).
  * 어떤 코스를 넘길지(공개만 / 미리보기 포함)는 호출한 쪽이 getWalks(preview) 로 정합니다.
  */
-export function buildMapSpots(walks: WalkWithRelations[], lang: Locale): MapSpot[] {
-  const result: MapSpot[] = [];
+export function buildMapData(walks: WalkWithRelations[], lang: Locale): MapData {
+  const mapWalks: MapWalk[] = [];
+  const pins: MapPin[] = [];
   for (const walk of walks) {
-    const workTitle = field(lang, walk.work, 'title');
-    const color = getThemeStops(walk.work.theme_color, walk.slug)[0];
+    let walkIndex = -1;
     for (const spot of walk.spots) {
       const coords = getValidCoords(spot);
       if (!coords) continue;
-      result.push({
-        id: spot.id,
-        order: spot.order_index,
-        name: field(lang, spot, 'name'),
-        workTitle,
-        walkSlug: walk.slug,
-        courseFormat: walk.course_format,
-        lat: coords.lat,
-        lng: coords.lng,
-        closedDays: spot.closed_days,
-        color,
-        publicData: walk.data_tier === 'PUBLIC_DATA',
-      });
+      if (walkIndex === -1) {
+        walkIndex = mapWalks.length;
+        mapWalks.push({
+          slug: walk.slug,
+          workTitle: field(lang, walk.work, 'title'),
+          courseFormat: walk.course_format,
+          color: getThemeStops(walk.work.theme_color, walk.slug)[0],
+          publicData: walk.data_tier === 'PUBLIC_DATA',
+        });
+      }
+      pins.push([walkIndex, spot.order_index, field(lang, spot, 'name'), round6(coords.lat), round6(coords.lng), spot.closed_days]);
     }
   }
-  return result;
+  return { walks: mapWalks, pins };
+}
+
+/** 압축 데이터를 지도 컴포넌트가 쓰는 MapSpot 으로 펼칩니다 (id 는 핀 순번). */
+export function expandMapSpots({ walks, pins }: MapData): MapSpot[] {
+  return pins.map(([walkIndex, order, name, lat, lng, closedDays], index) => {
+    const walk = walks[walkIndex];
+    return {
+      id: String(index),
+      order,
+      name,
+      workTitle: walk.workTitle,
+      walkSlug: walk.slug,
+      courseFormat: walk.courseFormat,
+      lat,
+      lng,
+      closedDays,
+      color: walk.color,
+      publicData: walk.publicData,
+    };
+  });
 }

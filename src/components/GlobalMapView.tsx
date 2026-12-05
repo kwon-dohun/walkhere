@@ -8,13 +8,13 @@ import { courseFormatLabel } from '@/lib/course-format';
 import { distanceKm } from '@/lib/geo';
 import { getDictionary, type Dict, type Locale } from '@/lib/i18n';
 import { KAKAO_APP_KEY, loadKakaoSdk } from '@/lib/kakao-sdk';
-import type { MapSpot } from '@/lib/map-spots';
+import { expandMapSpots, type MapData } from '@/lib/map-spots';
 import { withPreview } from '@/lib/preview';
 import { COURSE_FORMATS, type CourseFormat, type DayCode } from '@/lib/schema';
 
 interface GlobalMapViewProps {
-  /** 서버에서 만든 지도용 스팟 (유효 좌표가 있는 것만, 공개 코스 / preview 시 초안 포함) */
-  spots: MapSpot[];
+  /** 서버에서 만든 압축 지도 데이터 (유효 좌표가 있는 스팟만, 공개 코스 / preview 시 초안 포함) */
+  data: MapData;
   lang: Locale;
   /** ?preview=true 상태. 코스 링크에도 유지합니다 */
   preview: boolean;
@@ -71,8 +71,9 @@ const FORMAT_FILTERS: readonly FormatFilter[] = ['ALL', ...COURSE_FORMATS];
  * - 앱 키가 없거나 SDK 로딩에 실패해도 에러 없이 안내와 스팟 목록을 보여줍니다.
  * - 내 위치는 브라우저 안에서 거리 계산에만 쓰고 서버로 보내지 않습니다.
  */
-export default function GlobalMapView({ spots, lang, preview }: GlobalMapViewProps) {
+export default function GlobalMapView({ data, lang, preview }: GlobalMapViewProps) {
   const t = getDictionary(lang);
+  const spots = useMemo(() => expandMapSpots(data), [data]);
 
   const [format, setFormat] = useState<FormatFilter>('ALL');
   const [onlyOpen, setOnlyOpen] = useState(false);
