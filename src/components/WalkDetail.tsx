@@ -4,7 +4,6 @@ import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getKstDayCode, isClosedToday } from '@/lib/closed-days';
-import { hasRoute } from '@/lib/course-format';
 import { hasValidCoords } from '@/lib/geo';
 import { field, getDictionary, type Locale } from '@/lib/i18n';
 import { withPreview } from '@/lib/preview';
@@ -99,7 +98,7 @@ export default function WalkDetail({ walk, lang, preview }: WalkDetailProps) {
           fill
           reserveSheet
           onSelectSpot={handleSelectSpot}
-          connectLine={hasRoute(walk.course_format)}
+          connectLine={false}
         />
       </div>
 
