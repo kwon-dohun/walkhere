@@ -173,6 +173,7 @@ function Flow({ walks, lang, onSkip, onLangChange }: FlowProps) {
                   <ThemeCover
                     themeColor={walk.work.theme_color}
                     seed={walk.slug}
+                    pins={walk.pins}
                     mediaType={walk.work.media_type}
                     className="aspect-[4/5] text-white"
                   >

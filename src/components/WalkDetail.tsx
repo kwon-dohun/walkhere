@@ -14,6 +14,7 @@ import { useMediaQuery } from '@/lib/use-media-query';
 import BookmarkButton from './BookmarkButton';
 import CourseFormatBadge from './CourseFormatBadge';
 import DataTierBadge from './DataTierBadge';
+import { toPins } from '@/lib/pins';
 import ThemeCover from './ThemeCover';
 import WalkBody from './WalkBody';
 import WalkMap, { type MapPoint } from './WalkMap';
@@ -109,6 +110,7 @@ export default function WalkDetail({ walk, lang, preview }: WalkDetailProps) {
             <ThemeCover
               themeColor={walk.work.theme_color}
               seed={walk.slug}
+              pins={toPins(walk.spots)}
               mediaType={walk.work.media_type}
               className="px-5 pb-6 pt-4"
             >

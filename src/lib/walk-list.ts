@@ -1,3 +1,4 @@
+import { toPins, type Pin } from './pins';
 import type { Spot, Work, WalkWithRelations } from './schema';
 
 /**
@@ -34,7 +35,7 @@ export type WalkListItem = Pick<
   | 'region_en'
   | 'region_ja'
   | 'region_zh_tw'
-> & { work: ListWork; spots: ListSpot[] };
+> & { work: ListWork; spots: ListSpot[]; pins: Pin[] };
 
 export function toListItem(walk: WalkWithRelations, withSpotNames = false): WalkListItem {
   return {
@@ -63,6 +64,7 @@ export function toListItem(walk: WalkWithRelations, withSpotNames = false): Walk
       media_type: walk.work.media_type,
       theme_color: walk.work.theme_color,
     },
+    pins: toPins(walk.spots),
     spots: walk.spots.map((spot) =>
       withSpotNames
         ? {
