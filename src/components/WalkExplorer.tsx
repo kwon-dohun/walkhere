@@ -68,6 +68,8 @@ export default function WalkExplorer({ walks, lang, preview = false }: WalkExplo
   }, [walks, format, region, lang]);
 
   const visible = useMemo(() => filtered.slice(0, limit), [filtered, limit]);
+  const curatedVisible = visible.filter((walk) => walk.data_tier === 'CURATED');
+  const publicVisible = visible.filter((walk) => walk.data_tier !== 'CURATED');
   const remaining = filtered.length - visible.length;
   const noFilter = format === null && region === null;
 
@@ -132,13 +134,25 @@ export default function WalkExplorer({ walks, lang, preview = false }: WalkExplo
         </div>
       ) : (
         <>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((walk) => (
-              <li key={walk.id}>
-                <WalkCard walk={walk} lang={lang} preview={preview} />
-              </li>
-            ))}
-          </ul>
+          {[curatedVisible, publicVisible].map((group, i) =>
+            group.length === 0 ? null : (
+              <div key={i} className={i === 1 && curatedVisible.length > 0 ? 'mt-10' : ''}>
+                {i === 1 ? (
+                  <div className="mb-3">
+                    <h3 className="text-lg font-black tracking-tight">{t.publicDataTitle}</h3>
+                    <p className="mt-1 text-xs text-slate-500">{t.publicDataSub}</p>
+                  </div>
+                ) : null}
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {group.map((walk) => (
+                    <li key={walk.id}>
+                      <WalkCard walk={walk} lang={lang} preview={preview} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+          )}
 
           {remaining > 0 ? (
             <div className="mt-6 flex flex-col items-center gap-2">
