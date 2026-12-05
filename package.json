@@ -1,0 +1,41 @@
+{
+  "name": "walkhere-v4",
+  "version": "4.0.0",
+  "private": true,
+  "description": "WalkHere - K-영화·드라마 촬영지 및 배경지 도보 코스 안내 PWA (v4)",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "generate:seed": "node scripts/generate-seed.mjs",
+    "extract": "tsx scripts/extract-walk.ts",
+    "enrich:geo": "tsx scripts/enrich-geo.ts",
+    "monitor:spots": "tsx scripts/monitor-spots.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.47.0",
+    "embla-carousel-react": "^8.5.1",
+    "fuse.js": "^7.0.0",
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vaul": "^1.1.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

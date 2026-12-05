@@ -1,0 +1,25 @@
+# dependencies
+node_modules
+
+# next.js
+.next
+out
+
+# env (절대 커밋 금지)
+.env
+.env.local
+.env.*.local
+
+# logs / misc
+*.log
+.DS_Store
+*.tsbuildinfo
+npm-debug.log*
+
+# CLI 도구 출력물 (검수 후 data/ 로 옮겨서 사용)
+scripts/output/
+# 스팟 감시 배치가 만드는 리포트 (Actions 아티팩트/이슈로 확인)
+monitor-report.md
+
+# vercel
+.vercel

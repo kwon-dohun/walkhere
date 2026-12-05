@@ -1,0 +1,73 @@
+name: Monthly spot monitor
+
+# 매월 1일 00:00 UTC = 한국시간(KST) 오전 9시. GitHub cron 은 항상 UTC 기준입니다.
+# Actions 탭에서 "Run workflow" 로 수동 실행도 할 수 있습니다.
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: monthly-spot-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # package-lock.json 을 커밋했다면 `npm ci` 로 바꾸세요 (더 빠르고 재현 가능).
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run spot monitor
+        id: monitor
+        run: npm run monitor:spots
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          MONITOR_WEBHOOK_URL: ${{ secrets.MONITOR_WEBHOOK_URL }}
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitor-report
+          path: monitor-report.md
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Open GitHub issue for suspicious spots
+        if: steps.monitor.outputs.suspicious_count != '' && steps.monitor.outputs.suspicious_count != '0'
+        uses: actions/github-script@v7
+        env:
+          SUSPICIOUS_COUNT: ${{ steps.monitor.outputs.suspicious_count }}
+        with:
+          script: |
+            const fs = require('fs');
+            const count = process.env.SUSPICIOUS_COUNT;
+            const month = new Date().toISOString().slice(0, 7);
+            let body = fs.readFileSync('monitor-report.md', 'utf8');
+            const MAX = 60000; // GitHub 이슈 본문 한도(65,536자) 안쪽으로 자릅니다
+            if (body.length > MAX) {
+              body = body.slice(0, MAX) + '\n\n… (리포트가 길어 일부를 잘랐습니다. 전체는 Actions 아티팩트 monitor-report 를 확인하세요)';
+            }
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[스팟 감시] ${month} 폐업·영업상태 의심 ${count}곳`,
+              labels: ['spot-monitor'],
+              body: `${body}\n\n---\n실행 기록: ${runUrl}`,
+            });

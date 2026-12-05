@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 카카오맵 번호 핀 (CustomOverlay 로 올리는 <button>) */
+.walkhere-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 9999px;
+  background: #0f766e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.walkhere-pin:hover,
+.walkhere-pin:focus-visible {
+  transform: scale(1.12);
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* 카카오맵 InfoWindow 안쪽 내용 */
+.walkhere-infowindow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+  padding: 10px 28px 10px 12px;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.walkhere-infowindow button {
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #0f766e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 지도 핀을 누르면 해당 스팟 카드를 잠깐 강조 */
+.walkhere-spot-flash > article {
+  animation: walkhere-spot-flash 2.4s ease-out;
+}
+
+@keyframes walkhere-spot-flash {
+  0%,
+  35% {
+    box-shadow: 0 0 0 3px #f59e0b;
+    background-color: #fffbeb;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    background-color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walkhere-spot-flash > article {
+    animation: none;
+    box-shadow: 0 0 0 3px #f59e0b;
+  }
+}
+
+/* 가로 스크롤 필터 바 등: 스크롤바 숨김 */
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
