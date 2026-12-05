@@ -15,4 +15,4 @@ export const CONTACT_EMAIL: string | null = process.env.NEXT_PUBLIC_CONTACT_EMAI
 export const OPERATOR_NAME = '권도훈';
 
 /** 개인정보 처리방침 시행일 (YYYY-MM-DD). 배포일에 맞춰 채우세요. */
-export const PRIVACY_EFFECTIVE_DATE = '';
+export const PRIVACY_EFFECTIVE_DATE = '2026-12-06';
