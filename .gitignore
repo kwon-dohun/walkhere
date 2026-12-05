@@ -28,3 +28,6 @@ monitor-report.md
 data/raw/*.csv
 data/initial-walks.json.bak
 data/initial-walks.json.tmp
+
+.vercel
+.env*
