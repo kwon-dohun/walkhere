@@ -35,7 +35,7 @@ jobs:
 
       - name: Run spot monitor
         id: monitor
-        run: npm run monitor:spots
+        run: npm run monitor:spots -- --include-public
         env:
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
           MONITOR_WEBHOOK_URL: ${{ secrets.MONITOR_WEBHOOK_URL }}

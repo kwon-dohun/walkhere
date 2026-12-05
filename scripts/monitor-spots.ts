@@ -176,7 +176,9 @@ function nameSimilarity(a: string, b: string): number {
 /** 코스 지역 문자열("전북 전주")의 마지막 토큰("전주") */
 function regionShort(walk: Walk): string {
   const tokens = walk.region_ko.trim().split(/\s+/);
-  return tokens[tokens.length - 1] ?? '';
+  const last = tokens[tokens.length - 1] ?? '';
+  // "전국 (제주·고창·광주)" 같은 여러 지역 표기는 검색어 앞에 붙이면 실존하는 장소도 못 찾으므로 접두어를 쓰지 않습니다.
+  return last.startsWith('(') || last === '전국' ? '' : last;
 }
 
 function escapeCell(value: string): string {
