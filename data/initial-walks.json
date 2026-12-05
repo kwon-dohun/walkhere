@@ -11286,7 +11286,9 @@
           "scene_ja": "主人公たちが歩いた古い路地がソハクドンにあると報じられた、芸術家たちの村。店舗ごとに営業時間が異なります。",
           "scene_zh_tw": "這是一座藝術家聚落，據報導主角們走過的老巷就在西鶴洞。各店家營業時間不同。",
           "photo_tip_ja": "現地確認後に撮影の構図を追加する予定です（TODO_VERIFY）。周辺の住民や他の訪問者の迷惑にならないように撮影してください。",
-          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。"
+          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/32/4142732_image2_1.jpg",
+          "photo_cid": "3056468"
         },
         {
           "id": "33333333-3333-4333-8333-000000000105",
@@ -11350,7 +11352,9 @@
           "scene_ja": "韓屋村を見下ろす丘の上の東屋。この出典にはドラマの撮影への言及がないため、近くのナ・ヒドの家を訪れる動線上のランドマークとしてのみ扱います。",
           "scene_zh_tw": "位於山丘上、俯瞰韓屋村的涼亭。此資料來源未提及影集拍攝，因此僅作為前往附近 Na Hee-do 家路線上的地標。",
           "photo_tip_ja": "現地確認後に撮影の構図を追加する予定です（TODO_VERIFY）。周辺の住民や他の訪問者の迷惑にならないように撮影してください。",
-          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。"
+          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/46/3533046_image2_1.jpg",
+          "photo_cid": "126621"
         },
         {
           "id": "33333333-3333-4333-8333-000000000103",
@@ -11478,7 +11482,9 @@
           "scene_ja": "端宗の最期の時期と結びつけて伝えられる旧官庁の建物（子規楼と同じ敷地）。",
           "scene_zh_tw": "與端宗晚年相關而流傳的舊官衙建築（與子規樓位於同一處）。",
           "photo_tip_ja": "現地確認後に撮影の構図を追加する予定です（TODO_VERIFY）。周辺の住民や他の訪問者の迷惑にならないように撮影してください。",
-          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。"
+          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/94/4128094_image2_1.jpg",
+          "photo_cid": "250294"
         },
         {
           "id": "33333333-3333-4333-8333-000000000203",
@@ -11513,7 +11519,9 @@
           "scene_ja": "端宗が眠る王陵。",
           "scene_zh_tw": "端宗長眠的王陵。",
           "photo_tip_ja": "現地確認後に撮影の構図を追加する予定です（TODO_VERIFY）。周辺の住民や他の訪問者の迷惑にならないように撮影してください。",
-          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。"
+          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/15/4041415_image2_1.png",
+          "photo_cid": "125794"
         },
         {
           "id": "33333333-3333-4333-8333-000000000204",
@@ -11546,7 +11554,9 @@
           "scene_ja": "川を見下ろす巨大な岩壁の展望所。映画との直接的なつながりは確認できていません。",
           "scene_zh_tw": "俯瞰江水的巨大岩壁觀景台。與電影的直接關聯尚無法確認。",
           "photo_tip_ja": "現地確認後に撮影の構図を追加する予定です（TODO_VERIFY）。周辺の住民や他の訪問者の迷惑にならないように撮影してください。",
-          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。"
+          "photo_tip_zh_tw": "實地確認後將補充拍攝構圖建議（TODO_VERIFY）。拍攝時請避免打擾附近居民與其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/09/4041409_image2_1.png",
+          "photo_cid": "126887"
         }
       ],
       "course_format": "DRIVE_DAY_TRIP",
@@ -11600,7 +11610,9 @@
           "source_urls": [
             "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-05/sw-visitsuwon-02-05-04.jsp"
           ],
-          "access_status": "UNKNOWN"
+          "access_status": "UNKNOWN",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/62/4078262_image2_1.jpg",
+          "photo_cid": "129437"
         },
         {
           "id": "33333333-3333-4333-8333-000000000303",
@@ -11652,7 +11664,9 @@
           "source_urls": [
             "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-05/sw-visitsuwon-02-05-04.jsp"
           ],
-          "access_status": "UNKNOWN"
+          "access_status": "UNKNOWN",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/13/2947313_image2_1.jpg",
+          "photo_cid": "2946407"
         },
         {
           "id": "33333333-3333-4333-8333-000000000304",
@@ -11728,7 +11742,9 @@
           "source_urls": [
             "https://www.ktriptips.com/kor/tourspot/126508"
           ],
-          "access_status": "OPEN"
+          "access_status": "OPEN",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/98/3487598_image2_1.jpg",
+          "photo_cid": "126508"
         },
         {
           "id": "33333333-3333-4333-8333-000000000402",
@@ -11756,7 +11772,9 @@
           "source_urls": [
             "https://www.theseoulguide.com/unhyeongung-palace/"
           ],
-          "access_status": "OPEN"
+          "access_status": "OPEN",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/06/3577706_image2_1.jpg",
+          "photo_cid": "127454"
         },
         {
           "id": "33333333-3333-4333-8333-000000000403",
@@ -11782,7 +11800,9 @@
           "source_urls": [
             "https://info.koreacharts.com/tour/126509/contents.html"
           ],
-          "access_status": "UNKNOWN"
+          "access_status": "UNKNOWN",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/54/4126554_image2_1.jpg",
+          "photo_cid": "129186"
         },
         {
           "id": "33333333-3333-4333-8333-000000000404",
@@ -11808,7 +11828,9 @@
           "source_urls": [
             "https://www.ktriptips.com/kor/tourspot/252529"
           ],
-          "access_status": "UNKNOWN"
+          "access_status": "UNKNOWN",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/11/3573511_image2_1.jpg",
+          "photo_cid": "252529"
         },
         {
           "id": "33333333-3333-4333-8333-000000000405",
@@ -11881,7 +11903,9 @@
             "https://info.koreacharts.com/tour/2037026/contents.html",
             "https://mediahub.seoul.go.kr/archives/2013410"
           ],
-          "access_status": "UNKNOWN"
+          "access_status": "UNKNOWN",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/39/3581039_image2_1.jpg",
+          "photo_cid": "2037026"
         },
         {
           "id": "33333333-3333-4333-8333-000000000502",
@@ -12003,7 +12027,9 @@
           "scene_ja": "グァンシク（Gwan-sik）とエスンが詩を書き綴った場所として紹介されています。耽羅国から朝鮮時代まで済州の行政の中心だった国家遺産です。",
           "scene_zh_tw": "據介紹，這裡是 Gwan-sik 與 Ae-sun 提筆寫詩的地方，也是自耽羅國到朝鮮時代一直是濟州行政中心的國家遺產。",
           "photo_tip_ja": "営業時間や入場条件は訪問前に公式案内で確認してください（TODO_VERIFY）。他の来場者の迷惑にならないよう撮影してください。",
-          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。"
+          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/65/4074265_image2_1.jpg",
+          "photo_cid": "128641"
         },
         {
           "id": "2ddd03bc-9f5e-5dd1-9c9d-1cdc7294f662",
@@ -12070,7 +12096,9 @@
           "scene_ja": "1990年代を舞台にした回で劇中の「カンヌ劇場」として登場し、エスンの娘グムミョン（Geum-myeong）がチケット売り場でアルバイトをしていた場所として紹介されています。",
           "scene_zh_tw": "在 1990 年代的篇章中以劇中的「坎城劇場」登場，據介紹是 Ae-sun 的女兒 Geum-myeong 在售票亭打工的地方。",
           "photo_tip_ja": "営業時間や入場条件は訪問前に公式案内で確認してください（TODO_VERIFY）。他の来場者の迷惑にならないよう撮影してください。",
-          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。"
+          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/10/4007710_image2_1.jpg",
+          "photo_cid": "3380156"
         },
         {
           "id": "eaef7015-96f6-5ba8-a334-49cdfba8a29c",
@@ -12197,7 +12225,9 @@
           "scene_ja": "劇中でイム・ソルが19歳の頃に住んでいた家として登場した場所で、現在はカフェとして営業しています。向かいの青い門の家はソンジェの家として登場しましたが、実際の住宅です。",
           "scene_zh_tw": "劇中 Im Sol 十九歲時居住的家，現為咖啡館營業中。對面的藍色大門房屋是善宰的家，但實際上是一般住家。",
           "photo_tip_ja": "実際に営業している、または人が暮らしている場所の可能性があります。外観を中心に、利用客や住民の迷惑にならないよう静かに撮影してください。",
-          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。"
+          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/52/3413052_image2_1.png",
+          "photo_cid": "3413591"
         },
         {
           "id": "fc6294e1-1a6e-5050-ba4f-0655a893fb91",
@@ -12262,7 +12292,9 @@
           "scene_ja": "ソンジェがソルに告白した場所として紹介されています。",
           "scene_zh_tw": "據介紹，這裡是善宰向 Sol 告白的地方。",
           "photo_tip_ja": "公共の場所ですので、歩行者や車両の通行の妨げにならない位置で撮影してください。",
-          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。"
+          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/19/4054019_image2_1.jpg",
+          "photo_cid": "264394"
         },
         {
           "id": "60ffd85b-a275-5cbc-a259-07f318573ecc",
@@ -12550,7 +12582,9 @@
           "scene_ja": "イアン大君とソン・ヒジュのいわゆる「塀キス」シーンの舞台として報じられました。",
           "scene_zh_tw": "據報導，這裡是Ian 大君與 Seong Hee-ju 所謂「牆邊之吻」場景的背景。",
           "photo_tip_ja": "公共の場所ですので、歩行者や車両の通行の妨げにならない位置で撮影してください。",
-          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。"
+          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/77/4056777_image2_1.jpg",
+          "photo_cid": "126213"
         },
         {
           "id": "78084f0c-1af6-5826-92cc-795bb39bd239",
@@ -12710,7 +12744,9 @@
           "scene_ja": "ACC文化情報院の図書館につながる2階の廊下が、冒頭のアメリカの病院シーンに使われました。主演の二人が危篤の赤ちゃんに会いに病院を訪れる場面です。",
           "scene_zh_tw": "ACC 文化資訊院圖書館相連的二樓走廊，在片頭被用作美國醫院場景，即兩位主角前往探望病危嬰兒的畫面。",
           "photo_tip_ja": "営業時間や入場条件は訪問前に公式案内で確認してください（TODO_VERIFY）。他の来場者の迷惑にならないよう撮影してください。",
-          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。"
+          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/17/4109317_image2_1.jpg",
+          "photo_cid": "2009775"
         },
         {
           "id": "82e38ce5-d331-5ca4-9ac0-251a0403c937",
@@ -12933,7 +12969,9 @@
           "scene_ja": "朝鮮総督府や京城駅など実在の歴史的建築物をモチーフにしたセットが造られたオープンセット撮影場です。『チョンニョン』がここで撮影されました。",
           "scene_zh_tw": "以朝鮮總督府、京城站等真實歷史建築為藍本搭建的開放式攝影場，《正年》曾在此拍攝。",
           "photo_tip_ja": "営業時間や入場条件は訪問前に公式案内で確認してください（TODO_VERIFY）。他の来場者の迷惑にならないよう撮影してください。",
-          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。"
+          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/55/4092255_image2_1.jpg",
+          "photo_cid": "2469441"
         },
         {
           "id": "5f0a7393-08da-5661-a9ec-27a8052bfa48",
@@ -12966,7 +13004,9 @@
           "scene_ja": "古い看板やスレート屋根、斜面に沿った路地が残る撮影場です。『チョンニョン』をはじめ、さまざまな時代の作品が利用しました。実際の撮影日には一部の動線が制限されることがあります。",
           "scene_zh_tw": "保留舊招牌、石板瓦屋頂與沿坡小巷的攝影場，《正年》等多部不同年代的作品都曾使用。實際拍攝日部分動線可能受到限制。",
           "photo_tip_ja": "営業時間や入場条件は訪問前に公式案内で確認してください（TODO_VERIFY）。他の来場者の迷惑にならないよう撮影してください。",
-          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。"
+          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/26/4066426_image2_1.jpg",
+          "photo_cid": "2469439"
         }
       ]
     },
@@ -13155,7 +13195,9 @@
           "scene_ja": "二人の主人公の初デート場所のひとつとして紹介されています。",
           "scene_zh_tw": "據介紹，這裡是兩位主角首次約會的地點之一。",
           "photo_tip_ja": "実際に営業している、または人が暮らしている場所の可能性があります。外観を中心に、利用客や住民の迷惑にならないよう静かに撮影してください。",
-          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。"
+          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/54/3497254_image2_1.jpg",
+          "photo_cid": "2650046"
         },
         {
           "id": "43ed3a8f-02ff-5d82-a6a8-c5f7bad02c90",
@@ -13249,7 +13291,9 @@
           "scene_ja": "シーズン2第1話で、カード男がホームレスの人々にパンと宝くじのどちらかを選ばせ、残ったパンを踏みつける場面を撮影した場所として紹介されています。",
           "scene_zh_tw": "據介紹，這裡是第二季第 1 集中拍卡男讓街友在麵包與彩券間二選一、並踩踏剩餘麵包的場景拍攝地。",
           "photo_tip_ja": "公共の場所ですので、歩行者や車両の通行の妨げにならない位置で撮影してください。",
-          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。"
+          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/43/4056543_image2_1.jpg",
+          "photo_cid": "129534"
         },
         {
           "id": "58e8d2e7-08b0-54a6-9173-87e948312273",
@@ -13598,7 +13642,9 @@
           "scene_ja": "ロケ地リストに名前が挙がっている場所です。具体的な場面は出典で確認できていません。",
           "scene_zh_tw": "被列在取景地清單中的地點，具體場景在資料來源中尚未確認。",
           "photo_tip_ja": "公共の場所ですので、歩行者や車両の通行の妨げにならない位置で撮影してください。",
-          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。"
+          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/36/3506736_image2_1.jpg",
+          "photo_cid": "2762885"
         },
         {
           "id": "a2af4cc1-3d31-563f-86ce-845dd762e91e",
@@ -13662,7 +13708,9 @@
           "scene_ja": "ロケ地リストに名前が挙がっている場所です。具体的な場面と正確な位置は出典で確認できていません。",
           "scene_zh_tw": "被列在取景地清單中的地點，具體場景與確切位置在資料來源中尚未確認。",
           "photo_tip_ja": "海岸や岩場は滑りやすく、波が来ることもあります。安全な場所から撮影し、漁業用の設備には触れないでください。",
-          "photo_tip_zh_tw": "海岸與岩石區地面濕滑且可能有浪，請在安全位置拍攝，並勿觸碰漁業設施。"
+          "photo_tip_zh_tw": "海岸與岩石區地面濕滑且可能有浪，請在安全位置拍攝，並勿觸碰漁業設施。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/14/3516814_image2_1.jpg",
+          "photo_cid": "127874"
         },
         {
           "id": "670e711d-ceaf-5f13-9ba7-e294bcaaaf62",
@@ -13694,7 +13742,9 @@
           "scene_ja": "ロケ地リストに名前が挙がっている場所です。具体的な場面は出典で確認できていません。",
           "scene_zh_tw": "被列在取景地清單中的地點，具體場景在資料來源中尚未確認。",
           "photo_tip_ja": "農作物や施設を傷つけないよう、決められた道や許可された区域でのみ撮影してください。開放状況は訪問前に確認してください（TODO_VERIFY）。",
-          "photo_tip_zh_tw": "請僅在指定步道與開放區域拍攝，避免破壞作物與設施。出發前請先確認是否開放（TODO_VERIFY）。"
+          "photo_tip_zh_tw": "請僅在指定步道與開放區域拍攝，避免破壞作物與設施。出發前請先確認是否開放（TODO_VERIFY）。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/64/4098764_image2_1.jpg",
+          "photo_cid": "617327"
         }
       ]
     },
@@ -13791,7 +13841,9 @@
           "scene_ja": "主人公ドンベク（Dong-baek）が営む酒場「カメリア」の外観として使われた場所です。実際には日本人家屋通りにあるコミュニティスペース「ムンファマシル」です。",
           "scene_zh_tw": "這裡的外觀被用作女主角 Dong-baek 經營的酒館「Camellia」，實際上是日式住宅街內名為「文化馬室」的社區空間。",
           "photo_tip_ja": "実際に営業している、または人が暮らしている場所の可能性があります。外観を中心に、利用客や住民の迷惑にならないよう静かに撮影してください。",
-          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。"
+          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/98/3096598_image2_1.jpg",
+          "photo_cid": "2781555"
         },
         {
           "id": "ae1b79c9-d6ee-5273-8ace-b8b5f920384d",
@@ -13955,7 +14007,9 @@
           "scene_ja": "二人の主人公が初めて出会う場面の舞台として紹介されています。",
           "scene_zh_tw": "據介紹，這裡是兩位主角初次相遇場景的背景。",
           "photo_tip_ja": "公共の場所ですので、歩行者や車両の通行の妨げにならない位置で撮影してください。",
-          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。"
+          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/17/3586617_image2_1.jpg",
+          "photo_cid": "2406101"
         },
         {
           "id": "4ab2b0b1-d3c6-5dee-b964-a12bd67c793e",
@@ -13988,7 +14042,9 @@
           "scene_ja": "男性主人公ドゥシク（Du-sik）がサーフィンをしていた場所として紹介されています。",
           "scene_zh_tw": "據介紹，這裡是男主角 Du-sik 衝浪的地方。",
           "photo_tip_ja": "海岸や岩場は滑りやすく、波が来ることもあります。安全な場所から撮影し、漁業用の設備には触れないでください。",
-          "photo_tip_zh_tw": "海岸與岩石區地面濕滑且可能有浪，請在安全位置拍攝，並勿觸碰漁業設施。"
+          "photo_tip_zh_tw": "海岸與岩石區地面濕滑且可能有浪，請在安全位置拍攝，並勿觸碰漁業設施。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/30/3528330_image2_1.jpg",
+          "photo_cid": "126090"
         },
         {
           "id": "63b064af-0e7c-54ae-a780-f46b72d21c45",
@@ -14053,7 +14109,9 @@
           "scene_ja": "東海が一望できる山で、観光客の必須コースとして紹介されています。具体的な場面は確認できていません。",
           "scene_zh_tw": "可一覽東海的山，被列為遊客必訪行程之一。具體場景尚未確認。",
           "photo_tip_ja": "公共の場所ですので、歩行者や車両の通行の妨げにならない位置で撮影してください。",
-          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。"
+          "photo_tip_zh_tw": "此處為公共場所，請在不妨礙行人與車輛通行的位置拍攝。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/56/3586556_image2_1.jpg",
+          "photo_cid": "2720498"
         },
         {
           "id": "b87b81ff-d8bf-5fd1-aecd-cd5884659bd9",
@@ -14146,7 +14204,9 @@
           "scene_ja": "済州・西帰浦の城山にある市場で、劇中の市場の場面が撮影された場所として紹介されています。具体的な場面は確認できていません。",
           "scene_zh_tw": "位於濟州西歸浦城山的市集，據介紹是劇中市集場景的取景地。具體場景尚未確認。",
           "photo_tip_ja": "実際に営業している、または人が暮らしている場所の可能性があります。外観を中心に、利用客や住民の迷惑にならないよう静かに撮影してください。",
-          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。"
+          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/92/2947292_image2_1.jpg",
+          "photo_cid": "132159"
         },
         {
           "id": "fceb0075-b128-526d-8d76-c098d3e2e6da",
@@ -14180,7 +14240,9 @@
           "scene_ja": "11〜12話でヨンオク（Yeong-ok）とジョンジュン（Jeong-jun）が二人きりの旅行で幸せな時間を過ごす場所として紹介されています。慕瑟浦港から船で渡り、上り坂がないため1〜2時間で島を歩いて回れるそうです。",
           "scene_zh_tw": "據介紹，第 11、12 集中 Yeong-ok 與 Jeong-jun 兩人同遊並度過幸福時光的地方。需從摹瑟浦港搭船前往，島上沒有上坡，據說 1 至 2 小時即可步行環島。",
           "photo_tip_ja": "営業時間や入場条件は訪問前に公式案内で確認してください（TODO_VERIFY）。他の来場者の迷惑にならないよう撮影してください。",
-          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。"
+          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/68/3543168_image2_1.jpg",
+          "photo_cid": "126446"
         },
         {
           "id": "57b83668-cbd5-5bfc-bde0-8ae7ed6ba001",
@@ -14244,7 +14306,9 @@
           "scene_ja": "劇中のウニ（Eun-hee）とハンス（Han-su）の木浦旅行の場面にかかわる撮影地として紹介されています。具体的な場面は確認できていません。",
           "scene_zh_tw": "據介紹，這裡是與劇中 Eun-hee 和 Han-su 木浦之旅場景相關的取景地。具體場景尚未確認。",
           "photo_tip_ja": "営業時間や入場条件は訪問前に公式案内で確認してください（TODO_VERIFY）。他の来場者の迷惑にならないよう撮影してください。",
-          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。"
+          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/20/3554020_image2_1.jpg",
+          "photo_cid": "2606207"
         },
         {
           "id": "82584195-15f1-506e-ada2-cbff2f4570c3",
@@ -14375,7 +14439,9 @@
           "scene_ja": "ムン・ドンウンが学生時代の加害者チェ・ヘジョン（Choi Hye-jeong）と会う場面の舞台として紹介されています。ある報道は、加害者を断罪する場所と説明しています。",
           "scene_zh_tw": "據介紹，這裡是 Moon Dong-eun 與昔日加害者 Choi Hye-jeong 會面場景的背景，有報導形容這裡是她審判加害者的地方。",
           "photo_tip_ja": "修行や礼拝が行われる場所です。静かに移動し、立ち入りや撮影の案内表示に従ってください。訪問前に利用可否を確認してください（TODO_VERIFY）。",
-          "photo_tip_zh_tw": "此處為修行與禮佛的場所，請安靜行動並遵守出入與拍攝告示。出發前請先確認開放情況（TODO_VERIFY）。"
+          "photo_tip_zh_tw": "此處為修行與禮佛的場所，請安靜行動並遵守出入與拍攝告示。出發前請先確認開放情況（TODO_VERIFY）。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/80/4120080_image2_1.JPG",
+          "photo_cid": "346650"
         },
         {
           "id": "30f5392e-6df3-5ee9-bad6-8aef819d86a9",
@@ -14854,7 +14920,9 @@
           "scene_ja": "陶工ファン・ウンサン（Hwang Eun-san）の工房であり、義兵たちの秘密のアジトとして登場した場所です。東屋の前の橋を渡る場面や、ユジン・チョイ（Eugene Choi）がコ・エシン（Go Ae-sin）に愛を告白する場面がここで撮影されたと紹介されています。",
           "scene_zh_tw": "這裡在劇中是陶工 Hwang Eun-san 的工坊，也是義兵們的秘密據點。據介紹，走過亭前橋樑的場景，以及 Eugene Choi 向 Go Ae-sin 告白的場景都在此拍攝。",
           "photo_tip_ja": "文化遺産と周辺の景観は傷つきやすいものです。構造物や手すりの上に乗らず、案内表示や管理者の指示に従ってください。開放状況は訪問前に確認してください（TODO_VERIFY）。",
-          "photo_tip_zh_tw": "文化遺產與周邊景觀容易受損，請勿攀爬建築或欄杆，並遵守標示與管理人員指示。出發前請先確認是否開放（TODO_VERIFY）。"
+          "photo_tip_zh_tw": "文化遺產與周邊景觀容易受損，請勿攀爬建築或欄杆，並遵守標示與管理人員指示。出發前請先確認是否開放（TODO_VERIFY）。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/80/3095780_image2_1.jpg",
+          "photo_cid": "126998"
         },
         {
           "id": "f8e28636-2044-5554-a0bf-a70838b5ffe7",
@@ -14891,7 +14959,9 @@
           "scene_ja": "第2話で酒場の女将が営む酒屋と渡し場の舞台として登場し、凍った川の上でユジン・チョイとコ・エシンが言葉を交わす場面の撮影地として紹介されています。二人の主人公が舟に乗って出発する渡し場という説明もあります。孤山亭一帯は2025年10月に国家指定名勝として指定予告されました。",
           "scene_zh_tw": "在第 2 集中是女店主經營的酒肆與渡口的背景，也被介紹為 Eugene Choi 與 Go Ae-sin 在結冰河面上交談的取景地，另有說法指這是兩位主角乘船離開的渡口。孤山亭一帶於 2025 年 10 月被預告指定為國家名勝。",
           "photo_tip_ja": "文化遺産と周辺の景観は傷つきやすいものです。構造物や手すりの上に乗らず、案内表示や管理者の指示に従ってください。開放状況は訪問前に確認してください（TODO_VERIFY）。",
-          "photo_tip_zh_tw": "文化遺產與周邊景觀容易受損，請勿攀爬建築或欄杆，並遵守標示與管理人員指示。出發前請先確認是否開放（TODO_VERIFY）。"
+          "photo_tip_zh_tw": "文化遺產與周邊景觀容易受損，請勿攀爬建築或欄杆，並遵守標示與管理人員指示。出發前請先確認是否開放（TODO_VERIFY）。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/64/3096264_image2_1.jpg",
+          "photo_cid": "126991"
         },
         {
           "id": "b21dc05e-5004-5b59-b0c8-686c6a524eb9",
@@ -14925,7 +14995,9 @@
           "scene_ja": "ドラマの主な撮影場所となったセットで、グローリーホテル、フランス風パン屋、漢方医院、漢城電車などのセットが残っていると紹介されています。近代様式の建物5棟、瓦屋根の家19棟、茅葺き4棟、日本統治期の家屋9棟があり、現在は観光地として運営されています。営業時間は10:00〜18:00（入場締切17:30）と案内されていますが、休業日は出典により異なるため確認が必要です。",
           "scene_zh_tw": "這是劇中主要的取景片場，據介紹 Glory 飯店、法式麵包店、漢藥房與漢城電車等場景仍保留。園區有近代風格建築 5 棟、瓦屋 19 棟、茅屋 4 棟與日式住宅 9 棟，目前作為觀光景點營運。營業時間標示為 10:00~18:00（17:30 截止入場），但公休日在不同出處不一，需另行確認。",
           "photo_tip_ja": "営業時間や入場条件は訪問前に公式案内で確認してください（TODO_VERIFY）。他の来場者の迷惑にならないよう撮影してください。",
-          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。"
+          "photo_tip_zh_tw": "出發前請先在官方公告確認營業時間與入場條件（TODO_VERIFY），拍攝時請避免打擾其他遊客。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/37/4167737_image2_1.jpg",
+          "photo_cid": "2594478"
         }
       ]
     },
@@ -15089,7 +15161,9 @@
           "scene_ja": "ギテク一家がピザボックスを折るアルバイトをする場面に登場したピザ店です。店の内外にピザボックスや撮影当時の監督の写真・サインなど、映画の痕跡が残っていると紹介されています。",
           "scene_zh_tw": "這是 Ki-taek 一家摺披薩盒打工場景中出現的披薩店。據介紹店內外仍留有披薩盒與拍攝當時導演的照片、簽名等電影痕跡。",
           "photo_tip_ja": "実際に営業している、または人が暮らしている場所の可能性があります。外観を中心に、利用客や住民の迷惑にならないよう静かに撮影してください。",
-          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。"
+          "photo_tip_zh_tw": "此處可能是營業中的店家或居民生活的空間，請以外觀拍攝為主，並保持安靜，避免打擾顧客與居民。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/81/2947081_image2_1.jpg",
+          "photo_cid": "2946512"
         },
         {
           "id": "b4fa85be-b200-577b-8c61-a4f890e90157",
@@ -15249,7 +15323,9 @@
           "scene_ja": "10話でヨンピル（Yong-pil）がサムダル（Sam-dal）への気持ちをもう隠さず一直線に向かい、関係の変化を予感させる場面が撮影された場所として紹介されています。開けた海と夕日が楽しめる場所です。",
           "scene_zh_tw": "據介紹，第 10 集中 Yong-pil 不再隱藏對 Sam-dal 的心意、直球告白並預告關係轉變的場景就在此拍攝。這裡視野開闊，可看海與日落。",
           "photo_tip_ja": "海岸や岩場は滑りやすく、波が来ることもあります。安全な場所から撮影し、漁業用の設備には触れないでください。",
-          "photo_tip_zh_tw": "海岸與岩石區地面濕滑且可能有浪，請在安全位置拍攝，並勿觸碰漁業設施。"
+          "photo_tip_zh_tw": "海岸與岩石區地面濕滑且可能有浪，請在安全位置拍攝，並勿觸碰漁業設施。",
+          "photo_url": "https://tong.visitkorea.or.kr/cms/resource/98/4070598_image2_1.jpg",
+          "photo_cid": "4071128"
         },
         {
           "id": "ce1df9c6-7d14-52ab-a661-a41000702b97",

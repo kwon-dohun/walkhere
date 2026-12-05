@@ -135,6 +135,10 @@ export const SpotSchema = z.object({
   source_urls: z.array(z.string().url()),
   /** 접근 가능 여부. 미확인이면 UNKNOWN */
   access_status: AccessStatusSchema,
+  /** 한국관광공사 TourAPI 장소 사진(공공누리 1유형, 출처표시). 없으면 생략 */
+  photo_url: z.string().url().nullable().optional(),
+  /** TourAPI contentid — 출처 링크용 */
+  photo_cid: z.string().nullable().optional(),
 });
 
 export const WalkBaseSchema = z.object({

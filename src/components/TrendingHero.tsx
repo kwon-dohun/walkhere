@@ -70,6 +70,7 @@ export default function TrendingHero({ walks, lang, preview = false }: TrendingH
                   themeColor={walk.work.theme_color}
                   seed={walk.slug}
                   pins={walk.pins}
+                  photo={walk.photo}
                   mediaType={walk.work.media_type}
                   className="flex h-72 flex-col justify-between p-5 sm:h-80 sm:p-7"
                 >

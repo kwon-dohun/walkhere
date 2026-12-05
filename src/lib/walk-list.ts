@@ -35,7 +35,7 @@ export type WalkListItem = Pick<
   | 'region_en'
   | 'region_ja'
   | 'region_zh_tw'
-> & { work: ListWork; spots: ListSpot[]; pins: Pin[] };
+> & { work: ListWork; spots: ListSpot[]; pins: Pin[]; photo: string | null };
 
 export function toListItem(walk: WalkWithRelations, withSpotNames = false): WalkListItem {
   return {
@@ -65,6 +65,7 @@ export function toListItem(walk: WalkWithRelations, withSpotNames = false): Walk
       theme_color: walk.work.theme_color,
     },
     pins: toPins(walk.spots),
+    photo: walk.spots.find((spot) => spot.photo_url)?.photo_url ?? null,
     spots: walk.spots.map((spot) =>
       withSpotNames
         ? {

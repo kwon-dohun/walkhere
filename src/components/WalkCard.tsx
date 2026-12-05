@@ -38,6 +38,7 @@ export default function WalkCard({ walk, lang, preview = false }: WalkCardProps)
           themeColor={walk.work.theme_color}
           seed={walk.slug}
           pins={walk.pins}
+          photo={walk.photo}
           mediaType={walk.work.media_type}
           className="flex h-44 flex-col justify-between p-4"
         >

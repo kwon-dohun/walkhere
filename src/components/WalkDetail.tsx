@@ -111,6 +111,7 @@ export default function WalkDetail({ walk, lang, preview }: WalkDetailProps) {
               themeColor={walk.work.theme_color}
               seed={walk.slug}
               pins={toPins(walk.spots)}
+              photo={walk.spots.find((spot) => spot.photo_url)?.photo_url}
               mediaType={walk.work.media_type}
               className="px-5 pb-6 pt-4"
             >

@@ -174,6 +174,7 @@ function Flow({ walks, lang, onSkip, onLangChange }: FlowProps) {
                     themeColor={walk.work.theme_color}
                     seed={walk.slug}
                     pins={walk.pins}
+                    photo={walk.photo}
                     mediaType={walk.work.media_type}
                     className="aspect-[4/5] text-white"
                   >

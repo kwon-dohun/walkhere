@@ -122,6 +122,15 @@ export default function SpotCard({ spot, lang, regionHint, isLast, onShowDriver,
       </div>
 
       <article className="mb-5 min-w-0 flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        {spot.photo_url ? (
+          <figure className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={spot.photo_url} alt={name} loading="lazy" className="h-40 w-full object-cover" />
+            <figcaption className="absolute bottom-1 right-2 rounded bg-black/50 px-1.5 py-0.5 text-[10px] text-white">
+              사진 © 한국관광공사 (공공누리 1유형)
+            </figcaption>
+          </figure>
+        ) : null}
         <div className="p-4 pb-3">
           {/* 오늘 휴무: 가장 먼저 눈에 띄게 */}
           {closedNow ? (
